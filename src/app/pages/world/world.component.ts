@@ -11,9 +11,15 @@ import { THEORY_GROUPS, THEORY_INDEX } from '../../feature/theory/theory.catalog
 import { langOf } from '../../feature/theory/theory.util';
 import { isSolved, loadProgress, saveProgress, solvedCount, withSolved, WorldProgress } from '../../feature/world/world.progress';
 import { problemFor } from '../../feature/world/world.practice';
-import type { Station, WalkMode, WorldBoard, WorldRoom, WorldScene } from '../../feature/world/world.scene';
+import type { Station, WalkMode, WorldBoard, WorldRoom, WorldScene } from '@wawjs/edu-world';
 
 const THEORY_SLUGS = THEORY_INDEX.map((theory) => theory.slug);
+
+/** What the world colours: the lecterns of read theories and the tables that were solved. */
+const worldState = (studied: Record<string, boolean>, progress: WorldProgress) => ({
+	lecterns: studied,
+	tables: Object.fromEntries(THEORY_SLUGS.map((slug) => [slug, isSolved(progress, slug)])),
+});
 
 /** The 3D world: a walkable hall with a room for each topic, a lectern and a practice table for each theory. */
 @Component({
@@ -52,8 +58,8 @@ export class WorldComponent {
 		return THEORY_GROUPS.map((group) => ({
 			id: group.id,
 			title: lang === 'ua' ? (group.labelUa ?? group.label) : group.label,
-			theories: THEORY_INDEX.filter((theory) => theory.n >= group.from && theory.n <= group.to).map((theory) => ({
-				slug: theory.slug,
+			items: THEORY_INDEX.filter((theory) => theory.n >= group.from && theory.n <= group.to).map((theory) => ({
+				id: theory.slug,
 				n: theory.n,
 				title: theory.title[lang],
 			})),
@@ -77,15 +83,15 @@ export class WorldComponent {
 	/** What the open station is about. */
 	protected readonly openTheory = computed(() => {
 		const station = this.open();
-		return station ? (THEORY_INDEX.find((theory) => theory.slug === station.slug) ?? null) : null;
+		return station ? (THEORY_INDEX.find((theory) => theory.slug === station.id) ?? null) : null;
 	});
 	protected readonly nearTheory = computed(() => {
 		const station = this.near();
-		return station ? (THEORY_INDEX.find((theory) => theory.slug === station.slug) ?? null) : null;
+		return station ? (THEORY_INDEX.find((theory) => theory.slug === station.id) ?? null) : null;
 	});
 	protected readonly openSolved = computed(() => {
 		const station = this.open();
-		return !!station && isSolved(this.progress(), station.slug);
+		return !!station && isSolved(this.progress(), station.id);
 	});
 
 	// the problem at the open table
@@ -115,7 +121,7 @@ export class WorldComponent {
 			untracked(() => {
 				this._scene?.setRooms(rooms);
 				this._scene?.setBoard(board);
-				this._scene?.setState(studied, progress.solved);
+				this._scene?.setState(worldState(studied, progress));
 			});
 		});
 		destroyRef.onDestroy(() => {
@@ -127,7 +133,7 @@ export class WorldComponent {
 	private async _start() {
 		if (!this._isBrowser) return;
 		try {
-			const { createWorld } = await import('../../feature/world/world.scene');
+			const { createWorld } = await import('@wawjs/edu-world');
 			const scene = await createWorld(this._host().nativeElement, {
 				rooms: this.rooms(),
 				board: this.board(),
@@ -143,7 +149,7 @@ export class WorldComponent {
 				return;
 			}
 			this._scene = scene;
-			scene.setState(this._studied(), this.progress().solved);
+			scene.setState(worldState(this._studied(), this.progress()));
 			this.loading.set(false);
 		} catch {
 			this.loading.set(false);
@@ -211,7 +217,7 @@ export class WorldComponent {
 		}
 		this._practice.record(problem, verdict, false);
 		if (verdict.correct) {
-			const next = withSolved(this.progress(), station.slug);
+			const next = withSolved(this.progress(), station.id);
 			this.progress.set(next);
 			saveProgress(next);
 		}
