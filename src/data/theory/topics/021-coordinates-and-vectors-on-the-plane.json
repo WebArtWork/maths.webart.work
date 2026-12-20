@@ -1,0 +1,52 @@
+{
+	"n": 21,
+	"slug": "021-coordinates-and-vectors-on-the-plane",
+	"title": {
+		"en": "Coordinates and vectors on the plane",
+		"ua": "Координати та вектори на площині"
+	},
+	"short": {
+		"en": "A point on the plane is given by coordinates (x; y). The distance between A(x₁; y₁) and B(x₂; y₂) is √((x₂ - x₁)² + (y₂ - y₁)²), and the midpoint is ((x₁ + x₂)/2; (y₁ + y₂)/2). A vector is a directed segment, and AB = (x₂ - x₁; y₂ - y₁). Vectors add by coordinates, and their dot product is zero exactly when they are perpendicular.",
+		"ua": "Точку на площині задають координатами (x; y). Відстань між A(x₁; y₁) і B(x₂; y₂) дорівнює √((x₂ - x₁)² + (y₂ - y₁)²), а середина відрізка має координати ((x₁ + x₂)/2; (y₁ + y₂)/2). Вектор це напрямлений відрізок, і AB = (x₂ - x₁; y₂ - y₁). Вектори додають за координатами, а їхній скалярний добуток дорівнює нулю саме тоді, коли вони перпендикулярні."
+	},
+	"labels": {
+		"en": [
+			"Core idea",
+			"Rules and formulas",
+			"How to solve",
+			"Worked example",
+			"Common mistakes",
+			"Try it",
+			"Related theories"
+		],
+		"ua": [
+			"Основна ідея",
+			"Правила та формули",
+			"Як розв'язувати",
+			"Розв'язаний приклад",
+			"Типові помилки",
+			"Спробуйте самі",
+			"Пов'язані теорії"
+		]
+	},
+	"full": {
+		"en": {
+			"idea": "Coordinates turn geometry into algebra: a point becomes a pair of numbers, a segment becomes a vector, and a line or a circle becomes an equation. Lengths, angles, parallelism and perpendicularity are then checked by calculation instead of by drawing. This is the bridge between the geometry of shapes and the functions you study in algebra.",
+			"rules": "Length of a = (x; y): |a| = √(x² + y²). Sum: (x₁ + x₂; y₁ + y₂). Multiplying by k: (kx; ky). Dot product: a · b = x₁x₂ + y₁y₂ = |a| · |b| · cos φ. Perpendicular: a · b = 0. Collinear: x₁y₂ = x₂y₁. Circle with center (m; n) and radius R: (x - m)² + (y - n)² = R². Line: y = kx + c.",
+			"method": "Write down the coordinates of the points. Subtract the start from the end to get a vector. For a length use the distance formula, for an angle use cos φ = (a · b)/(|a| · |b|), and for perpendicularity check that the dot product is 0. To prove that a shape is a right triangle, a parallelogram or a rhombus, compute its side vectors and compare them.",
+			"example": "Triangle ABC has A(1; 2), B(4; 6), C(8; 3). Show that it is right and find its area. BA = (-3; -4), so |BA| = 5. BC = (4; -3), so |BC| = 5. Dot product BA · BC = -12 + 12 = 0, so angle B = 90°. Area = ½ · 5 · 5 = 12.5. Check: AC = (7; 1), AC² = 50 = 25 + 25.",
+			"mistakes": "Subtracting in the wrong order: AB is the end B minus the start A. Forgetting the square root in the length formula. Writing the dot product as a vector instead of a number. Saying that vectors are perpendicular when the dot product is 1 instead of 0. Dropping a sign: the center of (x - 3)² + (y + 2)² = 9 is (3; -2).",
+			"practice": "For which x are the vectors a = (2; x) and b = (6; -3) perpendicular? Then find the length of a. Use the dot product and the length formula. (Answer: a · b = 12 - 3x = 0, so x = 4; |a| = √(4 + 16) = 2√5.)",
+			"related": "Triangles (#18); Linear and quadratic functions (#10); Sine, cosine and tangent (#14)"
+		},
+		"ua": {
+			"idea": "Координати перетворюють геометрію на алгебру: точка стає парою чисел, відрізок стає вектором, а пряма чи коло стають рівнянням. Довжини, кути, паралельність і перпендикулярність тоді перевіряють обчисленням, а не рисунком. Це міст між геометрією фігур і функціями, які ви вивчаєте в алгебрі.",
+			"rules": "Довжина вектора a = (x; y): |a| = √(x² + y²). Сума: (x₁ + x₂; y₁ + y₂). Множення на k: (kx; ky). Скалярний добуток: a · b = x₁x₂ + y₁y₂ = |a| · |b| · cos φ. Перпендикулярність: a · b = 0. Колінеарність: x₁y₂ = x₂y₁. Коло з центром (m; n) і радіусом R: (x - m)² + (y - n)² = R². Пряма: y = kx + c.",
+			"method": "Випишіть координати точок. Від координат кінця віднімайте координати початку, щоб отримати вектор. Для довжини користуйтеся формулою відстані, для кута формулою cos φ = (a · b)/(|a| · |b|), а для перпендикулярності перевірте, що скалярний добуток дорівнює 0. Щоб довести, що фігура є прямокутним трикутником, паралелограмом або ромбом, знайдіть вектори її сторін і порівняйте їх.",
+			"example": "Трикутник ABC має вершини A(1; 2), B(4; 6), C(8; 3). Доведіть, що він прямокутний, і знайдіть його площу. BA = (-3; -4), тож |BA| = 5. BC = (4; -3), тож |BC| = 5. Скалярний добуток BA · BC = -12 + 12 = 0, отже кут B = 90°. Площа = ½ · 5 · 5 = 12,5. Перевірка: AC = (7; 1), AC² = 50 = 25 + 25.",
+			"mistakes": "Віднімати в неправильному порядку: AB це кінець B мінус початок A. Забувати корінь у формулі довжини. Записувати скалярний добуток як вектор, а не як число. Казати, що вектори перпендикулярні, коли скалярний добуток дорівнює 1, а не 0. Губити знак: центр кола (x - 3)² + (y + 2)² = 9 це точка (3; -2).",
+			"practice": "При яких x вектори a = (2; x) і b = (6; -3) перпендикулярні? Потім знайдіть довжину вектора a. Скористайтеся скалярним добутком і формулою довжини. (Відповідь: a · b = 12 - 3x = 0, тож x = 4; |a| = √(4 + 16) = 2√5.)",
+			"related": "Трикутники (#18); Лінійна та квадратична функції (#10); Синус, косинус і тангенс (#14)"
+		}
+	}
+}

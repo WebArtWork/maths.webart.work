@@ -1,0 +1,210 @@
+[
+	{
+		"n": 1,
+		"slug": "001-natural-numbers-divisibility-and-prime-factorization",
+		"title": {
+			"en": "Natural numbers, divisibility and prime factorization",
+			"ua": "Натуральні числа, подільність і розклад на прості множники"
+		}
+	},
+	{
+		"n": 2,
+		"slug": "002-fractions-decimals-and-percentages",
+		"title": {
+			"en": "Fractions, decimals and percentages",
+			"ua": "Дроби, десяткові дроби та відсотки"
+		}
+	},
+	{
+		"n": 3,
+		"slug": "003-powers-and-roots",
+		"title": {
+			"en": "Powers and roots",
+			"ua": "Степені та корені"
+		}
+	},
+	{
+		"n": 4,
+		"slug": "004-algebraic-expressions-and-factoring",
+		"title": {
+			"en": "Algebraic expressions and factoring",
+			"ua": "Алгебраїчні вирази та розклад на множники"
+		}
+	},
+	{
+		"n": 5,
+		"slug": "005-linear-and-quadratic-equations",
+		"title": {
+			"en": "Linear and quadratic equations",
+			"ua": "Лінійні та квадратні рівняння"
+		}
+	},
+	{
+		"n": 6,
+		"slug": "006-systems-of-equations",
+		"title": {
+			"en": "Systems of equations",
+			"ua": "Системи рівнянь"
+		}
+	},
+	{
+		"n": 7,
+		"slug": "007-inequalities-and-the-interval-method",
+		"title": {
+			"en": "Inequalities and the interval method",
+			"ua": "Нерівності та метод інтервалів"
+		}
+	},
+	{
+		"n": 8,
+		"slug": "008-word-problems-building-an-equation",
+		"title": {
+			"en": "Word problems: building an equation",
+			"ua": "Текстові задачі: складання рівнянь"
+		}
+	},
+	{
+		"n": 9,
+		"slug": "009-functions-domain-range-and-graphs",
+		"title": {
+			"en": "Functions: domain, range and graphs",
+			"ua": "Функції: область визначення, множина значень і графіки"
+		}
+	},
+	{
+		"n": 10,
+		"slug": "010-linear-and-quadratic-functions",
+		"title": {
+			"en": "Linear and quadratic functions",
+			"ua": "Лінійна та квадратична функції"
+		}
+	},
+	{
+		"n": 11,
+		"slug": "011-exponential-and-logarithmic-functions",
+		"title": {
+			"en": "Exponential and logarithmic functions",
+			"ua": "Показникова та логарифмічна функції"
+		}
+	},
+	{
+		"n": 12,
+		"slug": "012-arithmetic-progression",
+		"title": {
+			"en": "Arithmetic progression",
+			"ua": "Арифметична прогресія"
+		}
+	},
+	{
+		"n": 13,
+		"slug": "013-geometric-progression",
+		"title": {
+			"en": "Geometric progression",
+			"ua": "Геометрична прогресія"
+		}
+	},
+	{
+		"n": 14,
+		"slug": "014-sine-cosine-and-tangent",
+		"title": {
+			"en": "Sine, cosine and tangent",
+			"ua": "Синус, косинус і тангенс"
+		}
+	},
+	{
+		"n": 15,
+		"slug": "015-trigonometric-identities-and-equations",
+		"title": {
+			"en": "Trigonometric identities and equations",
+			"ua": "Тригонометричні тотожності та рівняння"
+		}
+	},
+	{
+		"n": 16,
+		"slug": "016-the-derivative",
+		"title": {
+			"en": "The derivative",
+			"ua": "Похідна"
+		}
+	},
+	{
+		"n": 17,
+		"slug": "017-the-integral-and-area",
+		"title": {
+			"en": "The integral and area",
+			"ua": "Інтеграл і площа"
+		}
+	},
+	{
+		"n": 18,
+		"slug": "018-triangles",
+		"title": {
+			"en": "Triangles",
+			"ua": "Трикутники"
+		}
+	},
+	{
+		"n": 19,
+		"slug": "019-circles",
+		"title": {
+			"en": "Circles",
+			"ua": "Кола"
+		}
+	},
+	{
+		"n": 20,
+		"slug": "020-quadrilaterals-and-areas",
+		"title": {
+			"en": "Quadrilaterals and areas",
+			"ua": "Чотирикутники та площі"
+		}
+	},
+	{
+		"n": 21,
+		"slug": "021-coordinates-and-vectors-on-the-plane",
+		"title": {
+			"en": "Coordinates and vectors on the plane",
+			"ua": "Координати та вектори на площині"
+		}
+	},
+	{
+		"n": 22,
+		"slug": "022-prisms-and-pyramids",
+		"title": {
+			"en": "Prisms and pyramids",
+			"ua": "Призми та піраміди"
+		}
+	},
+	{
+		"n": 23,
+		"slug": "023-cylinder-cone-and-sphere",
+		"title": {
+			"en": "Cylinder, cone and sphere",
+			"ua": "Циліндр, конус і куля"
+		}
+	},
+	{
+		"n": 24,
+		"slug": "024-combinatorics",
+		"title": {
+			"en": "Combinatorics",
+			"ua": "Комбінаторика"
+		}
+	},
+	{
+		"n": 25,
+		"slug": "025-probability",
+		"title": {
+			"en": "Probability",
+			"ua": "Імовірність"
+		}
+	},
+	{
+		"n": 26,
+		"slug": "026-statistics-mean-median-and-mode",
+		"title": {
+			"en": "Statistics: mean, median and mode",
+			"ua": "Статистика: середнє, медіана та мода"
+		}
+	}
+]

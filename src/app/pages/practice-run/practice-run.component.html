@@ -1,0 +1,103 @@
+<section class="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pb-10 pt-4 sm:px-6">
+	<header class="flex flex-wrap items-center justify-between gap-3">
+		<div class="flex min-w-0 flex-col gap-1">
+			<a class="text-sm underline underline-offset-4" routerLink="/practice">← {{ 'Practice' | t }}</a>
+			<h1 class="m-0! text-xl font-semibold tracking-tight">{{ title() | t }}</h1>
+		</div>
+		<p class="m-0 text-sm tabular-nums text-mute" role="status">
+			{{ 'Rating' | t }} {{ rating() }}
+			@if (!finished() && problem()) {
+				· {{ index() + 1 }} / {{ roundSize }}
+			}
+		</p>
+	</header>
+
+	@if (finished()) {
+		<div class="ds-card flex flex-col items-start gap-3 p-6" role="status">
+			@if (problem() || index() > 0) {
+				<h2 class="m-0! text-lg font-semibold">
+					{{ '{done} of {total} correct' | t: { done: correctCount(), total: roundSize } }}
+				</h2>
+				<div class="flex flex-wrap gap-2">
+					<button class="ds-btn ds-btn-primary" type="button" (click)="again()">{{ 'Another round' | t }}</button>
+					<a class="ds-btn ds-btn-outline" routerLink="/practice">{{ 'All topics' | t }}</a>
+				</div>
+			} @else {
+				<h2 class="m-0! text-lg font-semibold">{{ 'Nothing to review right now' | t }}</h2>
+				<p class="text-sm text-mute">{{ 'Missed problems come back after 1, 3 and 7 days.' | t }}</p>
+				<a class="ds-btn ds-btn-outline" routerLink="/practice">{{ 'All topics' | t }}</a>
+			}
+		</div>
+	} @else if (problem(); as current) {
+		<article class="ds-card flex flex-col gap-5 p-5 sm:p-6">
+			<p class="m-0 text-lg leading-relaxed">{{ current.text[lang()] }}</p>
+
+			@if (current.kind === 'number' || current.kind === 'roots') {
+				<label class="flex flex-col gap-2 text-sm" for="answer">
+					{{ 'Your answer' | t }}
+					<input
+						id="answer"
+						class="ds-input"
+						type="text"
+						inputmode="text"
+						autocomplete="off"
+						[value]="typed()"
+						[disabled]="verdict() !== null"
+						(input)="onType($event)"
+						(keydown.enter)="verdict() ? next() : submit()"
+					/>
+				</label>
+				@if (hint()) {
+					<p class="m-0 text-sm text-mute" role="alert">
+						{{ 'Enter a number such as 3, 2.5 or 3/4.' | t }}
+					</p>
+				}
+			} @else {
+				<fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
+					<legend class="sr-only">{{ 'Options' | t }}</legend>
+					@for (option of current.options; track $index) {
+						<label class="flex cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2.5">
+							<input
+								[type]="current.kind === 'choice' ? 'radio' : 'checkbox'"
+								name="option"
+								[checked]="chosen().includes($index)"
+								[disabled]="verdict() !== null"
+								(change)="toggle($index)"
+							/>
+							<span class="text-base">{{ option }}</span>
+						</label>
+					}
+				</fieldset>
+				@if (current.kind === 'multi') {
+					<p class="m-0 text-sm text-mute">{{ 'Select every correct option.' | t }}</p>
+				}
+			}
+
+			@if (verdict(); as result) {
+				<div class="flex flex-col gap-2 rounded-lg bg-soft p-4" role="status">
+					<p class="m-0 font-semibold">
+						{{ result.correct ? 'Correct' : (result.score > 0 ? 'Partly correct' : 'Not quite') | t }}
+					</p>
+					@if (!result.correct) {
+						<p class="m-0 text-sm">{{ 'Correct answer' | t }}: <strong>{{ correctText() }}</strong></p>
+					}
+					<p class="m-0 text-sm leading-relaxed">{{ current.solution[lang()] }}</p>
+					@if (theorySlug(); as slug) {
+						<a class="self-start text-sm underline underline-offset-4" [routerLink]="['/theory', slug]">{{ 'Read the theory' | t }} →</a>
+					}
+				</div>
+			}
+
+			<div class="flex flex-wrap gap-2">
+				@if (!verdict()) {
+					<button class="ds-btn ds-btn-primary" type="button" (click)="submit()">{{ 'Check' | t }}</button>
+					<button class="ds-btn ds-btn-outline" type="button" (click)="next()">{{ 'Skip' | t }}</button>
+				} @else {
+					<button class="ds-btn ds-btn-primary" type="button" (click)="next()">
+						{{ index() + 1 >= roundSize ? 'Finish' : 'Next' | t }}
+					</button>
+				}
+			</div>
+		</article>
+	}
+</section>

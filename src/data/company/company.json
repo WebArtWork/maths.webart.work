@@ -1,0 +1,194 @@
+{
+	"_id": "",
+	"name": "Maths",
+	"title": "Maths | Learn it, practise it, prove it",
+	"description": "26 maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice.",
+	"image": "https://maths.webart.work/logo.svg",
+	"siteUrl": "https://maths.webart.work",
+	"defaultSeo": {
+		"image": "/seo/maths.jpg",
+		"title": "Maths | Learn it, practise it, prove it",
+		"description": "26 maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice."
+	},
+	"pageSeo": {
+		"/": {
+			"title": "Maths | Learn it, practise it, prove it",
+			"description": "26 maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice.",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory": {
+			"title": "Maths theories",
+			"description": "Explore all 26 maths theories across 9 topics, from numbers and equations to geometry and probability.",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/print/short": {
+			"title": "Print short maths theories",
+			"robots": "noindex, nofollow"
+		},
+		"/theory/print/full": {
+			"title": "Print full maths theories",
+			"robots": "noindex, nofollow"
+		},
+		"/practice": {
+			"title": "Maths practice",
+			"description": "Fresh maths problems every time, checked instantly, with a rating that follows your progress.",
+			"image": "/seo/maths.jpg"
+		},
+		"/privacy": {
+			"title": "Privacy policy",
+			"description": "How Maths handles account information and study progress.",
+			"image": "/seo/maths.jpg"
+		},
+		"/support": {
+			"title": "Support",
+			"description": "Contact the Maths learning platform team.",
+			"image": "/seo/maths.jpg"
+		},
+		"/licenses": {
+			"title": "Licenses and credits",
+			"description": "Software licenses and credits for Maths.",
+			"image": "/seo/maths.jpg"
+		},
+		"/sign-in": {
+			"title": "Sign in",
+			"robots": "noindex, nofollow",
+			"image": "/seo/maths.jpg"
+		},
+		"/profile": {
+			"title": "Your Maths profile",
+			"robots": "noindex, nofollow",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/001-natural-numbers-divisibility-and-prime-factorization": {
+			"title": "Natural numbers, divisibility and prime factorization",
+			"description": "A natural number is a whole number used for counting: 1, 2, 3, and so on. Number a is divisible by b when a ÷ b has no remainder. A prime number has exactly two divisors, 1 and its",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/002-fractions-decimals-and-percentages": {
+			"title": "Fractions, decimals and percentages",
+			"description": "A fraction a/b shows a parts out of b equal parts (b ≠ 0). A decimal is another way to write a fraction with denominator 10, 100, 1000 and so on. A percent is a fraction with denom",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/003-powers-and-roots": {
+			"title": "Powers and roots",
+			"description": "A power aⁿ means a multiplied by itself n times. A square root √a is the non-negative number whose square is a, and it exists only for a ≥ 0. More generally, the nth root ⁿ√a undoe",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/004-algebraic-expressions-and-factoring": {
+			"title": "Algebraic expressions and factoring",
+			"description": "An algebraic expression combines numbers and letters with operations, such as 3x² − 5x + 2. You simplify it by opening brackets and collecting like terms. Factoring is the reverse ",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/005-linear-and-quadratic-equations": {
+			"title": "Linear and quadratic equations",
+			"description": "An equation says that two expressions are equal. To solve it means to find all values of x that make it true. A linear equation ax + b = 0 has one root x = −b/a when a ≠ 0. A quadr",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/006-systems-of-equations": {
+			"title": "Systems of equations",
+			"description": "A system of equations is a set of equations with the same unknowns, and a solution must satisfy all of them at once. For two linear equations in x and y, the solution is the point ",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/007-inequalities-and-the-interval-method": {
+			"title": "Inequalities and the interval method",
+			"description": "An inequality compares two expressions with <, >, ≤ or ≥, and its solution is a set of numbers, usually written as an interval. Solve it like an equation, with one key difference: ",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/008-word-problems-building-an-equation": {
+			"title": "Word problems: building an equation",
+			"description": "A word problem describes a real situation in words. To solve it, choose a letter for the unknown, translate each fact into an equation or a system, solve it, and check that the ans",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/009-functions-domain-range-and-graphs": {
+			"title": "Functions: domain, range and graphs",
+			"description": "A function assigns to each allowed number x exactly one number y. The set of allowed x is the domain, and the set of all values y takes is the range. Find the domain by excluding w",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/010-linear-and-quadratic-functions": {
+			"title": "Linear and quadratic functions",
+			"description": "A linear function y = kx + b has a straight line as its graph: k is the slope and b is where the line crosses the y-axis. A quadratic function y = ax² + bx + c has a parabola as it",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/011-exponential-and-logarithmic-functions": {
+			"title": "Exponential and logarithmic functions",
+			"description": "An exponential function y = aˣ (a > 0, a ≠ 1) grows quickly if a > 1 and decays if 0 < a < 1; its values are always positive. The logarithm logₐ b is the power to which you raise a",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/012-arithmetic-progression": {
+			"title": "Arithmetic progression",
+			"description": "An arithmetic progression is a sequence in which every term is the previous term plus the same number d, called the common difference. If the first term is a₁, the nth term is aₙ =",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/013-geometric-progression": {
+			"title": "Geometric progression",
+			"description": "A geometric progression is a sequence in which every term is the previous term multiplied by the same number q, called the common ratio (q ≠ 0). The nth term is bₙ = b₁ · qⁿ⁻¹. The",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/014-sine-cosine-and-tangent": {
+			"title": "Sine, cosine and tangent",
+			"description": "In a right triangle, for an acute angle α: sine is the opposite leg divided by the hypotenuse, cosine is the adjacent leg divided by the hypotenuse, and tangent is the opposite leg",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/015-trigonometric-identities-and-equations": {
+			"title": "Trigonometric identities and equations",
+			"description": "A trigonometric identity is an equality that holds for every angle where both sides are defined. The main one is sin²α + cos²α = 1. Other basic identities are tan α = sin α/cos α, ",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/016-the-derivative": {
+			"title": "The derivative",
+			"description": "The derivative f'(x) shows how fast the function f changes at the point x. Geometrically, f'(x₀) is the slope of the tangent line to the graph at x₀. If f'(x) > 0 on an interval, t",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/017-the-integral-and-area": {
+			"title": "The integral and area",
+			"description": "An antiderivative of f is a function F with F'(x) = f(x). All antiderivatives are F(x) + C, and this family is the indefinite integral ∫f(x)dx. The definite integral is found by th",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/018-triangles": {
+			"title": "Triangles",
+			"description": "A triangle has three sides and three angles, and its angles add up to 180°. An exterior angle equals the sum of the two interior angles not next to it. Each side is shorter than th",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/019-circles": {
+			"title": "Circles",
+			"description": "A circle is the set of all points at the same distance r (the radius) from a center O. A chord joins two points of the circle, and a diameter is the longest chord, equal to 2r. A t",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/020-quadrilaterals-and-areas": {
+			"title": "Quadrilaterals and areas",
+			"description": "A quadrilateral has four sides, and its angles add up to 360°. A parallelogram has two pairs of parallel sides, and its diagonals bisect each other. A rectangle, a rhombus and a sq",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/021-coordinates-and-vectors-on-the-plane": {
+			"title": "Coordinates and vectors on the plane",
+			"description": "A point on the plane is given by coordinates (x; y). The distance between A(x₁; y₁) and B(x₂; y₂) is √((x₂ - x₁)² + (y₂ - y₁)²), and the midpoint is ((x₁ + x₂)/2; (y₁ + y₂)/2). A v",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/022-prisms-and-pyramids": {
+			"title": "Prisms and pyramids",
+			"description": "A prism has two equal parallel bases joined by parallelogram faces, and its volume is V = S · H, where S is the base area and H is the height. A pyramid has one base and triangular",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/023-cylinder-cone-and-sphere": {
+			"title": "Cylinder, cone and sphere",
+			"description": "Three solids with round surfaces appear in the exam. A cylinder has two equal circular bases and a height h. A cone has one circular base and an apex. A sphere has all its points a",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/024-combinatorics": {
+			"title": "Combinatorics",
+			"description": "Combinatorics counts the ways to choose or arrange objects without listing them one by one. The rule of product says that if one step can be done in m ways and the next step in n w",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/025-probability": {
+			"title": "Probability",
+			"description": "Probability measures how likely an event is. If all outcomes of an experiment are equally likely, the probability of an event A is P(A) = m/n, where n is the number of all outcomes",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/026-statistics-mean-median-and-mode": {
+			"title": "Statistics: mean, median and mode",
+			"description": "Statistics describes a list of numbers with a few values. The mean is the sum of the numbers divided by how many there are. The median is the middle number after sorting, and the m",
+			"image": "/seo/maths.jpg"
+		}
+	},
+	"logo": "/logo.svg"
+}

@@ -1,0 +1,64 @@
+<section class="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pb-10 pt-4 sm:px-6">
+	<header class="flex flex-col gap-2">
+		<h1 class="m-0! text-2xl font-semibold tracking-tight">{{ 'Practice' | t }}</h1>
+		<p class="max-w-xl text-sm leading-relaxed text-mute">
+			{{ 'Fresh problems every time, checked instantly. Your rating follows your answers.' | t }}
+		</p>
+	</header>
+
+	@if (ready()) {
+		<dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+			<div class="ds-card flex flex-col gap-1 p-4">
+				<dt class="text-xs text-mute">{{ 'Rating' | t }}</dt>
+				<dd class="m-0 text-2xl font-semibold tabular-nums">{{ practice.rating() }}</dd>
+			</div>
+			<div class="ds-card flex flex-col gap-1 p-4">
+				<dt class="text-xs text-mute">{{ 'Rank' | t }}</dt>
+				<dd class="m-0 text-lg font-semibold">
+					{{ lang() === 'ua' ? practice.rank().rank.nameUa : practice.rank().rank.name }}
+				</dd>
+			</div>
+			<div class="ds-card flex flex-col gap-1 p-4">
+				<dt class="text-xs text-mute">{{ 'Day streak' | t }}</dt>
+				<dd class="m-0 text-2xl font-semibold tabular-nums">{{ practice.streak() }}</dd>
+			</div>
+			<div class="ds-card flex flex-col gap-1 p-4">
+				<dt class="text-xs text-mute">{{ 'Answered' | t }}</dt>
+				<dd class="m-0 text-2xl font-semibold tabular-nums">{{ practice.answered() }}</dd>
+			</div>
+		</dl>
+	}
+
+	<div class="grid gap-3 sm:grid-cols-2">
+		<a class="ds-card flex flex-col gap-1 p-5 text-fg! no-underline hover:bg-soft" routerLink="/practice/mixed">
+			<span class="font-semibold">{{ 'Mixed practice' | t }}</span>
+			<span class="text-sm text-mute">{{ 'Problems from every topic, near your rating.' | t }}</span>
+		</a>
+		<a class="ds-card flex flex-col gap-1 p-5 text-fg! no-underline hover:bg-soft" routerLink="/practice/review">
+			<span class="font-semibold">
+				{{ 'Mistakes to review' | t }}
+				@if (ready() && practice.dueCount() > 0) {
+					<span class="ml-2 rounded-full bg-soft px-2 py-0.5 text-xs tabular-nums">{{ practice.dueCount() }}</span>
+				}
+			</span>
+			<span class="text-sm text-mute">{{ 'Missed problems come back after 1, 3 and 7 days.' | t }}</span>
+		</a>
+	</div>
+
+	<h2 class="m-0! mt-2 text-base font-semibold">{{ 'Topics' | t }}</h2>
+	<ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
+		@for (topic of topics; track topic.id) {
+			<li>
+				<a class="flex items-center justify-between gap-4 px-4 py-3.5 text-fg! no-underline hover:bg-soft" [routerLink]="['/practice', topic.id]">
+					<span class="min-w-0 flex-1 font-medium leading-snug">{{ lang() === 'ua' ? topic.labelUa : topic.label }}</span>
+					<span class="shrink-0 text-sm tabular-nums text-mute">
+						@if (ready() && accuracy(topic.id) !== null) {
+							{{ accuracy(topic.id) }}% ·
+						}
+						{{ '{count} problem types|{count} problem types' | t: { count: topic.problems } }}
+					</span>
+				</a>
+			</li>
+		}
+	</ul>
+</section>

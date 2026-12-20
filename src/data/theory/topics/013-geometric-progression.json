@@ -1,0 +1,52 @@
+{
+	"n": 13,
+	"slug": "013-geometric-progression",
+	"title": {
+		"en": "Geometric progression",
+		"ua": "Геометрична прогресія"
+	},
+	"short": {
+		"en": "A geometric progression is a sequence in which every term is the previous term multiplied by the same number q, called the common ratio (q ≠ 0). The nth term is bₙ = b₁ · qⁿ⁻¹. The sum of the first n terms is Sₙ = b₁(qⁿ − 1)/(q − 1) for q ≠ 1. If |q| < 1, the sum of the infinite progression is S = b₁/(1 − q).",
+		"ua": "Геометрична прогресія це послідовність, у якій кожен член дорівнює попередньому, помноженому на те саме число q, знаменник прогресії (q ≠ 0). n-й член дорівнює bₙ = b₁ · qⁿ⁻¹. Сума перших n членів дорівнює Sₙ = b₁(qⁿ − 1)/(q − 1) при q ≠ 1. Якщо |q| < 1, сума нескінченної прогресії дорівнює S = b₁/(1 − q)."
+	},
+	"labels": {
+		"en": [
+			"Core idea",
+			"Rules and formulas",
+			"How to solve",
+			"Worked example",
+			"Common mistakes",
+			"Try it",
+			"Related theories"
+		],
+		"ua": [
+			"Основна ідея",
+			"Правила та формули",
+			"Як розв'язувати",
+			"Розв'язаний приклад",
+			"Типові помилки",
+			"Спробуйте самі",
+			"Пов'язані теорії"
+		]
+	},
+	"full": {
+		"en": {
+			"idea": "In a geometric progression each step multiplies by the same factor, so the terms change by the same percentage each time. This is how compound interest and population growth work. If q > 1 the terms grow fast, if 0 < q < 1 they shrink toward zero, and if q < 0 the signs alternate.",
+			"rules": "q = bₙ₊₁/bₙ. The nth term: bₙ = b₁ · qⁿ⁻¹. The sum: Sₙ = b₁(qⁿ − 1)/(q − 1) = b₁(1 − qⁿ)/(1 − q), and Sₙ = n · b₁ when q = 1. Property: bₙ² = bₙ₋₁ · bₙ₊₁. Infinite sum, only for |q| < 1: S = b₁/(1 − q).",
+			"method": "Find q by dividing a term by the previous one. Write the given facts as formulas with b₁ and q. If you know two terms bₘ and bₖ, divide them to get qᵏ⁻ᵐ and find q. Then use the nth term or sum formula. If q is negative, keep the signs, and check the answer by listing the first few terms.",
+			"example": "In a geometric progression b₁ = 3 and q = 2. Find b₆ and S₆. b₆ = 3 · 2⁵ = 3 · 32 = 96. S₆ = 3 · (2⁶ − 1)/(2 − 1) = 3 · 63 = 189. Check by adding the terms: 3 + 6 + 12 + 24 + 48 + 96 = 189. The sixth term matches 96.",
+			"mistakes": "Writing qⁿ instead of qⁿ⁻¹ in the nth term. Using the infinite sum formula when |q| ≥ 1. Confusing the ratio q with the difference d of an arithmetic progression. Using the sum formula with q = 1 and dividing by zero. Forgetting that bₙ² = bₙ₋₁ · bₙ₊₁ gives two possible signs for bₙ.",
+			"practice": "Find the sum of the infinite geometric progression 9, 3, 1, ... (Answer: q = 3/9 = 1/3 and |q| < 1, so S = 9/(1 − 1/3) = 9/(2/3) = 27/2 = 13.5.)",
+			"related": "Arithmetic progression (#12); Powers and roots (#3); Exponential and logarithmic functions (#11)"
+		},
+		"ua": {
+			"idea": "У геометричній прогресії кожен крок множить на той самий множник, тож члени щоразу змінюються на однаковий відсоток. Так працюють складні відсотки та зростання населення. Якщо q > 1, члени швидко зростають, якщо 0 < q < 1, вони наближаються до нуля, а якщо q < 0, знаки чергуються.",
+			"rules": "q = bₙ₊₁/bₙ. n-й член: bₙ = b₁ · qⁿ⁻¹. Сума: Sₙ = b₁(qⁿ − 1)/(q − 1) = b₁(1 − qⁿ)/(1 − q), а при q = 1 маємо Sₙ = n · b₁. Властивість: bₙ² = bₙ₋₁ · bₙ₊₁. Сума нескінченної прогресії, лише при |q| < 1: S = b₁/(1 − q).",
+			"method": "Знайдіть q, поділивши член на попередній. Запишіть дані умови формулами з b₁ і q. Якщо відомі два члени bₘ і bₖ, поділіть їх, щоб отримати qᵏ⁻ᵐ, і знайдіть q. Потім скористайтеся формулою n-го члена або суми. Якщо q від'ємне, стежте за знаками, а відповідь перевірте, виписавши кілька перших членів.",
+			"example": "У геометричній прогресії b₁ = 3 і q = 2. Знайдіть b₆ і S₆. b₆ = 3 · 2⁵ = 3 · 32 = 96. S₆ = 3 · (2⁶ − 1)/(2 − 1) = 3 · 63 = 189. Перевірка додаванням: 3 + 6 + 12 + 24 + 48 + 96 = 189. Шостий член збігається з 96.",
+			"mistakes": "Писати qⁿ замість qⁿ⁻¹ у формулі n-го члена. Застосовувати формулу суми нескінченної прогресії, коли |q| ≥ 1. Плутати знаменник q з різницею d арифметичної прогресії. Використовувати формулу суми при q = 1 і ділити на нуль. Забувати, що з bₙ² = bₙ₋₁ · bₙ₊₁ для bₙ можливі два знаки.",
+			"practice": "Знайдіть суму нескінченної геометричної прогресії 9, 3, 1, ... (Відповідь: q = 3/9 = 1/3 і |q| < 1, тож S = 9/(1 − 1/3) = 9/(2/3) = 27/2 = 13,5.)",
+			"related": "Арифметична прогресія (#12); Степені та корені (#3); Показникова та логарифмічна функції (#11)"
+		}
+	}
+}

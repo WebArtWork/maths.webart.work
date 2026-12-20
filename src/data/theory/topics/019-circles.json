@@ -1,0 +1,52 @@
+{
+	"n": 19,
+	"slug": "019-circles",
+	"title": {
+		"en": "Circles",
+		"ua": "Кола"
+	},
+	"short": {
+		"en": "A circle is the set of all points at the same distance r (the radius) from a center O. A chord joins two points of the circle, and a diameter is the longest chord, equal to 2r. A tangent touches the circle at one point and is perpendicular to the radius drawn to that point. An inscribed angle equals half of the arc it rests on. The circumference is 2πr and the area is πr².",
+		"ua": "Коло це множина всіх точок, однаково віддалених на відстань r (радіус) від центра O. Хорда сполучає дві точки кола, а діаметр це найдовша хорда, що дорівнює 2r. Дотична має з колом одну спільну точку й перпендикулярна до радіуса, проведеного в цю точку. Вписаний кут дорівнює половині дуги, на яку він спирається. Довжина кола 2πr, а площа круга πr²."
+	},
+	"labels": {
+		"en": [
+			"Core idea",
+			"Rules and formulas",
+			"How to solve",
+			"Worked example",
+			"Common mistakes",
+			"Try it",
+			"Related theories"
+		],
+		"ua": [
+			"Основна ідея",
+			"Правила та формули",
+			"Як розв'язувати",
+			"Розв'язаний приклад",
+			"Типові помилки",
+			"Спробуйте самі",
+			"Пов'язані теорії"
+		]
+	},
+	"full": {
+		"en": {
+			"idea": "Almost every circle problem uses one of three links: radius and tangent (they are perpendicular), angle and arc (a central angle equals its arc, an inscribed angle is half of it), and chord and chord (the segments of crossing chords have equal products). Add the circumference and area formulas and you can solve most exam tasks. An angle that rests on a diameter is always 90°.",
+			"rules": "Central angle = its arc in degrees. Inscribed angle = ½ of its arc, so inscribed angles on the same arc are equal. Tangent segments from one outside point are equal. Crossing chords: AE · EB = CE · ED. Circle: C = 2πr, S = πr². Arc length l = πrα/180, sector area = πr²α/360. For a triangle: R = a/(2 sin A) and the inradius r = S/p.",
+			"method": "Draw the radii to the points of tangency and to the ends of chords. They create right triangles and isosceles triangles with two sides equal to r. Mark equal tangent segments. Then use the Pythagorean theorem or the angle and arc relations. For a sector, find what fraction of 360° the angle is, and take the same fraction of the whole circle.",
+			"example": "From a point A at distance 13 from the center O of a circle with radius 5, a tangent AB is drawn (B is the point of tangency). Find AB and the area of triangle OAB. The radius OB is perpendicular to AB, so triangle OAB is right with hypotenuse OA = 13. AB = √(13² - 5²) = √144 = 12. Area = ½ · 5 · 12 = 30. Check: 5² + 12² = 169 = 13².",
+			"mistakes": "Saying the inscribed angle equals its arc: it is half of it. Mixing up radius and diameter in C = 2πr and S = πr². Forgetting that the radius to the point of tangency is perpendicular to the tangent. Using the radius instead of the diameter in a formula. Writing the crossing chords rule as a sum instead of a product.",
+			"practice": "Chords AB and CD of a circle cross at point E, with AE = 6, EB = 4 and CE = 3. Find ED and the length of the chord CD. Use the rule for crossing chords. (Answer: 6 · 4 = 3 · ED, so ED = 8 and CD = 3 + 8 = 11.)",
+			"related": "Triangles (#18); Quadrilaterals and areas (#20); Cylinder, cone and sphere (#23)"
+		},
+		"ua": {
+			"idea": "Майже кожна задача про коло спирається на один із трьох зв'язків: радіус і дотична (вони перпендикулярні), кут і дуга (центральний кут дорівнює дузі, вписаний удвічі менший) та хорда і хорда (добутки відрізків хорд, що перетинаються, рівні). Додайте формули довжини кола та площі круга, і ви розв'яжете більшість завдань НМТ. Кут, що спирається на діаметр, завжди дорівнює 90°.",
+			"rules": "Центральний кут дорівнює своїй дузі в градусах. Вписаний кут дорівнює ½ своєї дуги, тож вписані кути на одну дугу рівні. Відрізки дотичних, проведених з однієї зовнішньої точки, рівні. Хорди, що перетинаються: AE · EB = CE · ED. Коло: C = 2πr, S = πr². Довжина дуги l = πrα/180, площа сектора = πr²α/360. Для трикутника: R = a/(2 sin A), а радіус вписаного кола r = S/p.",
+			"method": "Проведіть радіуси в точки дотику та до кінців хорд. Вони утворюють прямокутні й рівнобедрені трикутники з двома сторонами, що дорівнюють r. Позначте рівні відрізки дотичних. Далі застосуйте теорему Піфагора або співвідношення між кутами та дугами. Для сектора знайдіть, яку частину від 360° становить кут, і візьміть таку саму частину всього круга.",
+			"example": "З точки A, віддаленої на 13 від центра O кола радіуса 5, проведено дотичну AB (B точка дотику). Знайдіть AB і площу трикутника OAB. Радіус OB перпендикулярний до AB, тож трикутник OAB прямокутний із гіпотенузою OA = 13. AB = √(13² - 5²) = √144 = 12. Площа = ½ · 5 · 12 = 30. Перевірка: 5² + 12² = 169 = 13².",
+			"mistakes": "Казати, що вписаний кут дорівнює дузі: він удвічі менший. Плутати радіус і діаметр у формулах C = 2πr і S = πr². Забувати, що радіус, проведений у точку дотику, перпендикулярний до дотичної. Підставляти у формулу радіус замість діаметра. Записувати правило хорд, що перетинаються, як суму, а не як добуток.",
+			"practice": "Хорди AB і CD кола перетинаються в точці E, причому AE = 6, EB = 4 і CE = 3. Знайдіть ED і довжину хорди CD. Скористайтеся правилом хорд, що перетинаються. (Відповідь: 6 · 4 = 3 · ED, тож ED = 8 і CD = 3 + 8 = 11.)",
+			"related": "Трикутники (#18); Чотирикутники та площі (#20); Циліндр, конус і куля (#23)"
+		}
+	}
+}

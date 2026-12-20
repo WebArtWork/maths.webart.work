@@ -1,0 +1,12 @@
+{
+	"n": 1,
+	"slug": "001-natural-numbers-divisibility-and-prime-factorization",
+	"title": {
+		"en": "Natural numbers, divisibility and prime factorization",
+		"ua": "Натуральні числа, подільність і розклад на прості множники"
+	},
+	"short": {
+		"en": "A natural number is a whole number used for counting: 1, 2, 3, and so on. Number a is divisible by b when a ÷ b has no remainder. A prime number has exactly two divisors, 1 and itself (2, 3, 5, 7, 11, ...). Every natural number greater than 1 is either prime or a product of primes in exactly one way, ignoring order. That product, the prime factorization, lets you find the greatest common divisor (GCD) and the least common multiple (LCM) without guessing.",
+		"ua": "Натуральне число це ціле число, яке використовують для лічби: 1, 2, 3 і далі. Число a ділиться на b, якщо a : b не має остачі. Просте число має рівно два дільники: 1 і саме себе (2, 3, 5, 7, 11, ...). Кожне натуральне число більше за 1 або просте, або єдиним способом (з точністю до порядку) дорівнює добутку простих. Такий розклад на прості множники дозволяє знаходити найбільший спільний дільник (НСД) і найменше спільне кратне (НСК) без добору."
+	}
+}

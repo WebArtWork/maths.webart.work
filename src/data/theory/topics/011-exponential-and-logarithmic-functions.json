@@ -1,0 +1,52 @@
+{
+	"n": 11,
+	"slug": "011-exponential-and-logarithmic-functions",
+	"title": {
+		"en": "Exponential and logarithmic functions",
+		"ua": "Показникова та логарифмічна функції"
+	},
+	"short": {
+		"en": "An exponential function y = aˣ (a > 0, a ≠ 1) grows quickly if a > 1 and decays if 0 < a < 1; its values are always positive. The logarithm logₐ b is the power to which you raise a to get b, so it is the inverse of the exponential function. A logarithm exists only for b > 0. Logarithms turn multiplication into addition and let you solve equations with an unknown exponent.",
+		"ua": "Показникова функція y = aˣ (a > 0, a ≠ 1) швидко зростає при a > 1 і спадає при 0 < a < 1; її значення завжди додатні. Логарифм logₐ b це степінь, до якого треба піднести a, щоб отримати b, тому логарифмічна функція обернена до показникової. Логарифм існує лише для b > 0. Логарифми перетворюють множення на додавання та дозволяють розв'язувати рівняння з невідомим показником степеня."
+	},
+	"labels": {
+		"en": [
+			"Core idea",
+			"Rules and formulas",
+			"How to solve",
+			"Worked example",
+			"Common mistakes",
+			"Try it",
+			"Related theories"
+		],
+		"ua": [
+			"Основна ідея",
+			"Правила та формули",
+			"Як розв'язувати",
+			"Розв'язаний приклад",
+			"Типові помилки",
+			"Спробуйте самі",
+			"Пов'язані теорії"
+		]
+	},
+	"full": {
+		"en": {
+			"idea": "Exponential and logarithm are two sides of one relationship: aˣ = b means x = logₐ b. Exponential functions model growth and decay: money with compound interest, populations, radioactive decay. The logarithm answers the question \"what exponent?\" The graphs of the two functions are mirror images in the line y = x. Because of this, every rule for powers has a matching rule for logarithms.",
+			"rules": "Powers: aˣ · aʸ = aˣ⁺ʸ, aˣ/aʸ = aˣ⁻ʸ, (aˣ)ʸ = a^(xy). Logarithms: logₐ(bc) = logₐ b + logₐ c; logₐ(b/c) = logₐ b − logₐ c; logₐ(bᵖ) = p · logₐ b; logₐ a = 1; logₐ 1 = 0. Change of base: logₐ b = (log_c b)/(log_c a). For a > 1 both functions increase; for 0 < a < 1 both decrease.",
+			"method": "For aˣ = aʸ, write both sides with the same base and equate the exponents. If the bases differ, substitute t = aˣ to get an ordinary equation, and remember that t > 0. For a logarithmic equation, first write the domain (every argument > 0), then combine the logarithms, remove them, solve, and reject roots outside the domain. In inequalities keep the sign when a > 1 and flip it when 0 < a < 1.",
+			"example": "Solve log₂(x − 1) + log₂(x + 1) = 3. Domain: x − 1 > 0 and x + 1 > 0, so x > 1. Combine: log₂((x − 1)(x + 1)) = 3, so x² − 1 = 2³ = 8, x² = 9, and x = 3 or x = −3. Only x = 3 is in the domain. Check: log₂ 2 + log₂ 4 = 1 + 2 = 3.",
+			"mistakes": "Skipping the domain of a logarithmic equation and keeping an extraneous root. Writing log(b + c) = log b + log c, which is false. Forgetting that aˣ is always positive, so 2ˣ = −4 has no solution. Not flipping the sign of an inequality when the base is between 0 and 1. Taking logₐ 1 as 1 instead of 0.",
+			"practice": "Solve 4ˣ − 5 · 2ˣ + 4 = 0. Substitute t = 2ˣ, solve the quadratic equation for t, and then return to x. Check both answers in the original equation. (Answer: t² − 5t + 4 = 0 gives t = 1 or t = 4, so x = 0 or x = 2.)",
+			"related": "Powers and roots (#3); Linear and quadratic functions (#10); Geometric progression (#13)"
+		},
+		"ua": {
+			"idea": "Показникова функція та логарифм це два боки однієї залежності: aˣ = b означає x = logₐ b. Показникові функції описують зростання й спадання: гроші зі складними відсотками, чисельність населення, радіоактивний розпад. Логарифм відповідає на питання «який показник?». Графіки цих двох функцій симетричні відносно прямої y = x. Тому кожному правилу для степенів відповідає правило для логарифмів.",
+			"rules": "Степені: aˣ · aʸ = aˣ⁺ʸ, aˣ/aʸ = aˣ⁻ʸ, (aˣ)ʸ = a^(xy). Логарифми: logₐ(bc) = logₐ b + logₐ c; logₐ(b/c) = logₐ b − logₐ c; logₐ(bᵖ) = p · logₐ b; logₐ a = 1; logₐ 1 = 0. Перехід до іншої основи: logₐ b = (log_c b)/(log_c a). При a > 1 обидві функції зростають, при 0 < a < 1 обидві спадають.",
+			"method": "Для aˣ = aʸ запишіть обидві частини з однаковою основою та прирівняйте показники. Якщо основи різні, зробіть заміну t = aˣ, щоб отримати звичайне рівняння, і пам'ятайте, що t > 0. Для логарифмічного рівняння спочатку запишіть область допустимих значень (кожний аргумент > 0), потім об'єднайте логарифми, позбудьтеся їх, розв'яжіть і відкиньте корені поза цією областю. У нерівностях зберігайте знак при a > 1 і змінюйте його при 0 < a < 1.",
+			"example": "Розв'яжіть log₂(x − 1) + log₂(x + 1) = 3. Область допустимих значень: x − 1 > 0 і x + 1 > 0, тож x > 1. Об'єднаємо: log₂((x − 1)(x + 1)) = 3, тому x² − 1 = 2³ = 8, x² = 9, x = 3 або x = −3. В області лише x = 3. Перевірка: log₂ 2 + log₂ 4 = 1 + 2 = 3.",
+			"mistakes": "Пропустити область допустимих значень логарифмічного рівняння й залишити стороннє розв'язання. Писати log(b + c) = log b + log c, що неправильно. Забувати, що aˣ завжди додатне, тому 2ˣ = −4 не має розв'язків. Не змінити знак нерівності, коли основа між 0 і 1. Вважати, що logₐ 1 = 1, замість 0.",
+			"practice": "Розв'яжіть 4ˣ − 5 · 2ˣ + 4 = 0. Зробіть заміну t = 2ˣ, розв'яжіть квадратне рівняння відносно t, а потім поверніться до x. Перевірте обидві відповіді в початковому рівнянні. (Відповідь: t² − 5t + 4 = 0 дає t = 1 або t = 4, тож x = 0 або x = 2.)",
+			"related": "Степені та корені (#3); Лінійна та квадратична функції (#10); Геометрична прогресія (#13)"
+		}
+	}
+}

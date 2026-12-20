@@ -1,0 +1,52 @@
+{
+	"n": 17,
+	"slug": "017-the-integral-and-area",
+	"title": {
+		"en": "The integral and area",
+		"ua": "Інтеграл і площа"
+	},
+	"short": {
+		"en": "An antiderivative of f is a function F with F'(x) = f(x). All antiderivatives are F(x) + C, and this family is the indefinite integral ∫f(x)dx. The definite integral is found by the Newton-Leibniz formula: ∫ₐᵇ f(x)dx = F(b) − F(a). For f(x) ≥ 0 on [a; b], this number is the area under the graph of f between x = a and x = b.",
+		"ua": "Первісна функції f це така функція F, що F'(x) = f(x). Усі первісні мають вигляд F(x) + C, і ця сукупність є невизначеним інтегралом ∫f(x)dx. Визначений інтеграл обчислюють за формулою Ньютона-Лейбніца: ∫ₐᵇ f(x)dx = F(b) − F(a). Якщо f(x) ≥ 0 на [a; b], це число дорівнює площі під графіком f між x = a і x = b."
+	},
+	"labels": {
+		"en": [
+			"Core idea",
+			"Rules and formulas",
+			"How to solve",
+			"Worked example",
+			"Common mistakes",
+			"Try it",
+			"Related theories"
+		],
+		"ua": [
+			"Основна ідея",
+			"Правила та формули",
+			"Як розв'язувати",
+			"Розв'язаний приклад",
+			"Типові помилки",
+			"Спробуйте самі",
+			"Пов'язані теорії"
+		]
+	},
+	"full": {
+		"en": {
+			"idea": "Integration is the reverse of differentiation: you look for a function whose derivative is given. The definite integral adds up very thin strips under the graph, which gives the area of a curved shape. This lets you find areas that are not covered by simple formulas for triangles and rectangles.",
+			"rules": "∫xⁿ dx = xⁿ⁺¹/(n + 1) + C for n ≠ −1. ∫(1/x)dx = ln|x| + C. ∫eˣ dx = eˣ + C. ∫sin x dx = −cos x + C. ∫cos x dx = sin x + C. ∫k · f dx = k · ∫f dx. Area between graphs with f ≥ g on [a; b]: S = ∫ₐᵇ (f(x) − g(x))dx.",
+			"method": "Draw the graphs and find the intersection points: they give the limits a and b. Decide which graph is on top. Write the area as ∫ₐᵇ (top − bottom)dx. Find an antiderivative F, then calculate F(b) − F(a). Check that the answer is positive and that its size looks right compared with the picture.",
+			"example": "Find the area bounded by y = x and y = x². Solve x = x²: x = 0 or x = 1. On [0; 1], x ≥ x². S = ∫₀¹ (x − x²)dx = [x²/2 − x³/3] from 0 to 1 = 1/2 − 1/3 = 1/6. Check: the triangle under y = x has area 1/2, the area under y = x² is 1/3, and their difference is 1/6.",
+			"mistakes": "Forgetting + C in an indefinite integral. Subtracting in the wrong order, F(a) − F(b), which gives a negative area. Using the power rule for n = −1. Forgetting to divide by n + 1. Not checking which graph is on top. Treating a part below the x-axis as positive area without taking its absolute value.",
+			"practice": "Find the area under the graph of y = x² + 1 on the segment [0; 3]. (Answer: F(x) = x³/3 + x, so S = F(3) − F(0) = (9 + 3) − 0 = 12.)",
+			"related": "The derivative (#16); Linear and quadratic functions (#10); Quadrilaterals and areas (#20)"
+		},
+		"ua": {
+			"idea": "Інтегрування обернене до диференціювання: ви шукаєте функцію, похідну якої дано. Визначений інтеграл складає дуже тонкі смужки під графіком, і це дає площу криволінійної фігури. Так можна знаходити площі, для яких немає простих формул, як для трикутника чи прямокутника.",
+			"rules": "∫xⁿ dx = xⁿ⁺¹/(n + 1) + C при n ≠ −1. ∫(1/x)dx = ln|x| + C. ∫eˣ dx = eˣ + C. ∫sin x dx = −cos x + C. ∫cos x dx = sin x + C. ∫k · f dx = k · ∫f dx. Площа між графіками при f ≥ g на [a; b]: S = ∫ₐᵇ (f(x) − g(x))dx.",
+			"method": "Побудуйте графіки та знайдіть точки перетину: вони дають межі a і b. Визначте, який графік розташований вище. Запишіть площу як ∫ₐᵇ (верхня − нижня)dx. Знайдіть первісну F, потім обчисліть F(b) − F(a). Перевірте, що відповідь додатна і що її розмір схожий на малюнок.",
+			"example": "Знайдіть площу фігури, обмеженої графіками y = x і y = x². Розв'яжіть x = x²: x = 0 або x = 1. На [0; 1] маємо x ≥ x². S = ∫₀¹ (x − x²)dx = [x²/2 − x³/3] від 0 до 1 = 1/2 − 1/3 = 1/6. Перевірка: трикутник під y = x має площу 1/2, площа під y = x² дорівнює 1/3, а їхня різниця дорівнює 1/6.",
+			"mistakes": "Забувати + C у невизначеному інтегралі. Віднімати в неправильному порядку, F(a) − F(b), і отримувати від'ємну площу. Застосовувати формулу степеня при n = −1. Забувати ділити на n + 1. Не перевіряти, який графік вищий. Вважати частину під віссю x додатною площею, не взявши модуль.",
+			"practice": "Знайдіть площу під графіком y = x² + 1 на відрізку [0; 3]. (Відповідь: F(x) = x³/3 + x, тож S = F(3) − F(0) = (9 + 3) − 0 = 12.)",
+			"related": "Похідна (#16); Лінійна та квадратична функції (#10); Чотирикутники та площі (#20)"
+		}
+	}
+}

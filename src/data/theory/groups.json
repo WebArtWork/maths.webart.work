@@ -1,0 +1,65 @@
+[
+	{
+		"id": "numbers",
+		"label": "Numbers and expressions",
+		"labelUa": "Числа та вирази",
+		"from": 1,
+		"to": 4
+	},
+	{
+		"id": "equations",
+		"label": "Equations and inequalities",
+		"labelUa": "Рівняння та нерівності",
+		"from": 5,
+		"to": 8
+	},
+	{
+		"id": "functions",
+		"label": "Functions",
+		"labelUa": "Функції",
+		"from": 9,
+		"to": 11
+	},
+	{
+		"id": "sequences",
+		"label": "Sequences and progressions",
+		"labelUa": "Послідовності та прогресії",
+		"from": 12,
+		"to": 13
+	},
+	{
+		"id": "trigonometry",
+		"label": "Trigonometry",
+		"labelUa": "Тригонометрія",
+		"from": 14,
+		"to": 15
+	},
+	{
+		"id": "calculus",
+		"label": "Derivative and integral",
+		"labelUa": "Похідна та інтеграл",
+		"from": 16,
+		"to": 17
+	},
+	{
+		"id": "planimetry",
+		"label": "Plane geometry",
+		"labelUa": "Планіметрія",
+		"from": 18,
+		"to": 21
+	},
+	{
+		"id": "stereometry",
+		"label": "Solid geometry",
+		"labelUa": "Стереометрія",
+		"from": 22,
+		"to": 23
+	},
+	{
+		"id": "probability",
+		"label": "Combinatorics, probability and statistics",
+		"labelUa": "Комбінаторика, ймовірність і статистика",
+		"from": 24,
+		"to": 26
+	}
+]
