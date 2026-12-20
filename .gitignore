@@ -36,8 +36,5 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# importer test cache
-/tools/chess-import/node_modules
-
 # Local tool settings
 /.claude/
