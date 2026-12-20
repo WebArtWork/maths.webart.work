@@ -5,7 +5,7 @@ Status of the first release and what is next. Update this file when a step finis
 ## Done
 
 - Repository and app shell, based on chess.webart.work with the chess code removed, and on the physics app for the theory pipeline (Markdown to data, short and full versions, print pages).
-- 26 bilingual theories in 9 topics (`content/theories`), written for the НМТ programme. They need a teacher's review before release.
+- 27 bilingual theories in 10 topics (the first is whole-number arithmetic, with problems from 5 + 12 upward) (`content/theories`), written for the НМТ programme. They need a teacher's review before release.
 - Practice engine: 54 problem templates covering all 26 theories, an answer checker, rating, rank, streak and a review queue for mistakes. Checked with `npm run check:practice` (21,600 generated problems).
 - Online: timed races (tournaments and classes) with a live ranking, invite links, and the 3D World linked to theories and practice.
 - Brand: new logo and favicon, `maths.webart.work` everywhere, Ukrainian strings.
@@ -15,7 +15,7 @@ Status of the first release and what is next. Update this file when a step finis
 1. **Review the theories and problems with a maths teacher.** Check the Ukrainian terminology and every worked example.
 2. **More content.** The НМТ programme is wider than 26 theories (parameters, modulus equations, irrational and logarithmic equations and inequalities, stereometry sections, vectors in space, statistics). Aim for about 100 theories and 150 templates. Each new theory needs at least one template.
 3. **Redesign.** The shell still uses the chess colours. Run the Better Design process (design system, spacing review) and make a social cover `src/assets/seo/maths.jpg` (1200 x 630); the pages already point to it.
-4. **Rating on the API.** Today the rating is computed in the browser. Phase 0 of the EduDB plan moves it to the API: send one event per answered problem (`app: 'maths'`, `questionId` = the problem id), and write the formula as `server/edudb/ratings/maths.js` (start 1000, K 48 for the first 20 answers then 24, problem rating 700 + 200 x level).
+4. **Rating on the API.** Today the rating is computed in the browser. Phase 0 of the EduDB plan moves it to the API: send one event per answered problem (`app: 'maths'`, `questionId` = the problem id), and write the formula as `server/edudb/ratings/maths.js` (start 400, K 48 for the first 20 answers then 24, problem rating 700 + 200 x level, or set by hand from 300 for the early arithmetic).
 5. **Sync progress.** Keep rating, mistakes and streak in the shared Firebase project for signed-in learners, then read from there.
 6. **Races, classes and the World** (first version built, needs a test with real users). Races use the shared learning Firebase project: `maths_classes/{id}` with `rounds` and `results`. Open items:
    - Deploy the new rules (`npm run rules` in the `learning` repo) and try a race with two accounts. They compile, but they were not run against the emulator (no Java here).

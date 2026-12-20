@@ -61,7 +61,9 @@ const TRIPLES: [number, number, number][] = [
 ];
 
 type Make = Template['make'];
-const t = (id: string, theory: number, group: string, level: 1 | 2 | 3, kind: Template['kind'], make: Make): Template => ({ id, theory, group, level, kind, make });
+const t = (id: string, theory: number, group: string, level: 1 | 2 | 3, kind: Template['kind'], make: Make): Template => ({ id, theory, group, level, rating: 700 + 200 * level, kind, make });
+/** Early arithmetic (theory 27): level 0, rated by hand, from 300 for 5 + 12 upward. */
+const early = (id: string, rating: number, kind: Template['kind'], make: Make): Template => ({ id, theory: 27, group: 'basics', level: 0, rating, kind, make });
 
 /** Random distinct integers. */
 function distinct(rng: Rng, count: number, a: number, b: number): number[] {
@@ -80,6 +82,182 @@ function choices(rng: Rng, correct: string, wrong: string[]) {
 }
 
 export const TEMPLATES: Template[] = [
+	// 27. Arithmetic with whole numbers (from the first grade up)
+	early('add-to-20', 300, 'number', (rng) => {
+		const a = rng.int(1, 19);
+		const b = rng.int(1, 20 - a);
+		const [x, y] = rng.pick([true, false]) ? [a, b] : [b, a];
+		return {
+			text: bi(`Calculate ${x} + ${y}.`, `Обчисліть ${x} + ${y}.`),
+			answer: a + b,
+			solution: bi(`Count on from the larger number: ${Math.max(a, b)} + ${Math.min(a, b)} = ${a + b}.`, `Додаємо до більшого числа: ${Math.max(a, b)} + ${Math.min(a, b)} = ${a + b}.`),
+		};
+	}),
+	early('subtract-to-20', 350, 'number', (rng) => {
+		const a = rng.int(3, 20);
+		const b = rng.int(1, a - 1);
+		return {
+			text: bi(`Calculate ${a} ${MINUS} ${b}.`, `Обчисліть ${a} ${MINUS} ${b}.`),
+			answer: a - b,
+			solution: bi(`${a} ${MINUS} ${b} = ${a - b}, because ${a - b} + ${b} = ${a}.`, `${a} ${MINUS} ${b} = ${a - b}, бо ${a - b} + ${b} = ${a}.`),
+		};
+	}),
+	early('compare-numbers', 400, 'choice', (rng) => {
+		const [a, b] = distinct(rng, 2, 10, 99);
+		const bigger = Math.max(a, b);
+		const options = [String(a), String(b)];
+		const [tensA, tensB] = [Math.floor(a / 10), Math.floor(b / 10)];
+		const reason = tensA !== tensB ? [`${bigger} has more tens.`, `У ${bigger} більше десятків.`] : [`The tens are equal, and ${bigger} has more ones.`, `Десятків порівну, а в ${bigger} більше одиниць.`];
+		return {
+			text: bi(`Which number is greater: ${a} or ${b}?`, `Яке число більше: ${a} чи ${b}?`),
+			options,
+			answer: options.indexOf(String(bigger)),
+			solution: bi(`Compare the tens first. ${reason[0]}`, `Спершу порівняйте десятки. ${reason[1]}`),
+		};
+	}),
+	early('missing-addend', 400, 'number', (rng) => {
+		const a = rng.int(1, 12);
+		const b = rng.int(1, 20 - a);
+		const total = a + b;
+		const [x, y] = rng.pick([true, false]) ? [`${a} + ? = ${total}`, `${total} ${MINUS} ${a}`] : [`? + ${a} = ${total}`, `${total} ${MINUS} ${a}`];
+		return {
+			text: bi(`Find the missing number: ${x}.`, `Знайдіть пропущене число: ${x}.`),
+			answer: b,
+			solution: bi(`Take the known number away from the total: ${y} = ${b}.`, `Від суми віднімаємо відоме число: ${y} = ${b}.`),
+		};
+	}),
+	early('add-to-100', 450, 'number', (rng) => {
+		const a = rng.int(11, 89);
+		const b = rng.int(3, 100 - a);
+		const [tensA, onesA] = [Math.floor(a / 10) * 10, a % 10];
+		const [tensB, onesB] = [Math.floor(b / 10) * 10, b % 10];
+		return {
+			text: bi(`Calculate ${a} + ${b}.`, `Обчисліть ${a} + ${b}.`),
+			answer: a + b,
+			solution: bi(
+				`Add the tens and the ones: ${tensA} + ${tensB} = ${tensA + tensB} and ${onesA} + ${onesB} = ${onesA + onesB}. Together ${tensA + tensB + onesA + onesB}.`,
+				`Додаємо десятки й одиниці: ${tensA} + ${tensB} = ${tensA + tensB} і ${onesA} + ${onesB} = ${onesA + onesB}. Разом ${tensA + tensB + onesA + onesB}.`,
+			),
+		};
+	}),
+	early('word-add-sub', 500, 'number', (rng) => {
+		const things: [string, string][] = [
+			['apples', 'яблук'],
+			['books', 'книжок'],
+			['stickers', 'наліпок'],
+			['candies', 'цукерок'],
+			['stamps', 'марок'],
+			['pencils', 'олівців'],
+		];
+		const [en, ua] = rng.pick(things);
+		const adding = rng.pick([true, false]);
+		const a = adding ? rng.int(5, 20) : rng.int(10, 20);
+		const b = adding ? rng.int(5, 20) : rng.int(5, a - 1);
+		const answer = adding ? a + b : a - b;
+		return {
+			text: adding
+				? bi(`Anna has ${a} ${en}. She gets ${b} more ${en}. How many ${en} does she have now?`, `Оля має ${a} ${ua}. Їй дали ще ${b} ${ua}. Скільки ${ua} тепер в Олі?`)
+				: bi(`Anna has ${a} ${en}. She gives away ${b} ${en}. How many ${en} are left?`, `Оля має ${a} ${ua}. Вона віддала ${b} ${ua}. Скільки ${ua} залишилося?`),
+			answer,
+			solution: adding
+				? bi(`Getting more means adding: ${a} + ${b} = ${answer}.`, `Додали ще, тож складаємо: ${a} + ${b} = ${answer}.`)
+				: bi(`Giving away means taking away: ${a} ${MINUS} ${b} = ${answer}.`, `Віддали, тож віднімаємо: ${a} ${MINUS} ${b} = ${answer}.`),
+		};
+	}),
+	early('subtract-to-100', 500, 'number', (rng) => {
+		const a = rng.int(21, 99);
+		const b = rng.int(3, a - 1);
+		const tensB = Math.floor(b / 10) * 10;
+		const onesB = b % 10;
+		return {
+			text: bi(`Calculate ${a} ${MINUS} ${b}.`, `Обчисліть ${a} ${MINUS} ${b}.`),
+			answer: a - b,
+			solution: bi(
+				`Take away the tens and then the ones: ${a} ${MINUS} ${tensB} = ${a - tensB}, then ${a - tensB} ${MINUS} ${onesB} = ${a - b}.`,
+				`Віднімаємо спершу десятки, а потім одиниці: ${a} ${MINUS} ${tensB} = ${a - tensB}, далі ${a - tensB} ${MINUS} ${onesB} = ${a - b}.`,
+			),
+		};
+	}),
+	early('times-table', 550, 'number', (rng) => {
+		const a = rng.int(2, 9);
+		const b = rng.int(2, 9);
+		return {
+			text: bi(`Calculate ${a} × ${b}.`, `Обчисліть ${a} · ${b}.`),
+			answer: a * b,
+			solution: bi(`From the multiplication table: ${a} × ${b} = ${a * b}.`, `З таблиці множення: ${a} · ${b} = ${a * b}.`),
+		};
+	}),
+	early('division-table', 600, 'number', (rng) => {
+		const a = rng.int(2, 9);
+		const b = rng.int(2, 9);
+		return {
+			text: bi(`Calculate ${a * b} ÷ ${a}.`, `Обчисліть ${a * b} : ${a}.`),
+			answer: b,
+			solution: bi(`${a} × ${b} = ${a * b}, so ${a * b} ÷ ${a} = ${b}.`, `${a} · ${b} = ${a * b}, тож ${a * b} : ${a} = ${b}.`),
+		};
+	}),
+	early('add-3-digit', 650, 'number', (rng) => {
+		const a = rng.int(120, 880);
+		const b = rng.int(110, 999 - a);
+		return {
+			text: bi(`Calculate ${a} + ${b}.`, `Обчисліть ${a} + ${b}.`),
+			answer: a + b,
+			solution: bi(
+				`Add the hundreds, the tens and the ones, carrying a ten when a place goes over 9: ${a} + ${b} = ${a + b}.`,
+				`Додаємо сотні, десятки й одиниці, переносимо десяток, коли розряд перевищує 9: ${a} + ${b} = ${a + b}.`,
+			),
+		};
+	}),
+	early('multiply-2-digit', 700, 'number', (rng) => {
+		const a = rng.int(12, 49);
+		const b = rng.int(2, 9);
+		const tens = Math.floor(a / 10) * 10;
+		const ones = a % 10;
+		return {
+			text: bi(`Calculate ${a} × ${b}.`, `Обчисліть ${a} · ${b}.`),
+			answer: a * b,
+			solution: bi(
+				`Split ${a} into ${tens} and ${ones}: ${tens} × ${b} = ${tens * b} and ${ones} × ${b} = ${ones * b}. Together ${a * b}.`,
+				`Розкладемо ${a} на ${tens} і ${ones}: ${tens} · ${b} = ${tens * b} і ${ones} · ${b} = ${ones * b}. Разом ${a * b}.`,
+			),
+		};
+	}),
+	early('divide-2-digit', 750, 'number', (rng) => {
+		const b = rng.int(2, 9);
+		const q = rng.int(11, 60);
+		return {
+			text: bi(`Calculate ${q * b} ÷ ${b}.`, `Обчисліть ${q * b} : ${b}.`),
+			answer: q,
+			solution: bi(`${q} × ${b} = ${q * b}, so ${q * b} ÷ ${b} = ${q}.`, `${q} · ${b} = ${q * b}, тож ${q * b} : ${b} = ${q}.`),
+		};
+	}),
+	early('order-of-operations', 800, 'number', (rng) => {
+		const a = rng.int(2, 15);
+		const b = rng.int(2, 12);
+		const c = rng.int(2, 9);
+		const kind = rng.int(0, 2);
+		if (kind === 0) {
+			return {
+				text: bi(`Calculate ${a} + ${b} × ${c}.`, `Обчисліть ${a} + ${b} · ${c}.`),
+				answer: a + b * c,
+				solution: bi(`Multiplication comes first: ${b} × ${c} = ${b * c}. Then ${a} + ${b * c} = ${a + b * c}.`, `Спершу множення: ${b} · ${c} = ${b * c}. Потім ${a} + ${b * c} = ${a + b * c}.`),
+			};
+		}
+		if (kind === 1) {
+			return {
+				text: bi(`Calculate (${a} + ${b}) × ${c}.`, `Обчисліть (${a} + ${b}) · ${c}.`),
+				answer: (a + b) * c,
+				solution: bi(`The brackets come first: ${a} + ${b} = ${a + b}. Then ${a + b} × ${c} = ${(a + b) * c}.`, `Спершу дужки: ${a} + ${b} = ${a + b}. Потім ${a + b} · ${c} = ${(a + b) * c}.`),
+			};
+		}
+		const big = a * c + rng.int(1, 9);
+		return {
+			text: bi(`Calculate ${big} ${MINUS} ${a} × ${c}.`, `Обчисліть ${big} ${MINUS} ${a} · ${c}.`),
+			answer: big - a * c,
+			solution: bi(`Multiplication comes first: ${a} × ${c} = ${a * c}. Then ${big} ${MINUS} ${a * c} = ${big - a * c}.`, `Спершу множення: ${a} · ${c} = ${a * c}. Потім ${big} ${MINUS} ${a * c} = ${big - a * c}.`),
+		};
+	}),
+
 	// 1. Natural numbers, divisibility and prime factorization
 	t('divisor-count', 1, 'numbers', 2, 'number', (rng) => {
 		const [p, q] = rng.shuffle([2, 3, 5, 7]).slice(0, 2);

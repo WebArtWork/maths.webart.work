@@ -25,4 +25,5 @@ export const THEORY_LOADERS: Record<string, () => Promise<{default: unknown}>> =
 	'024-combinatorics': () => import('../../../data/theory/topics/024-combinatorics.json'),
 	'025-probability': () => import('../../../data/theory/topics/025-probability.json'),
 	'026-statistics-mean-median-and-mode': () => import('../../../data/theory/topics/026-statistics-mean-median-and-mode.json'),
+	'027-arithmetic-with-whole-numbers': () => import('../../../data/theory/topics/027-arithmetic-with-whole-numbers.json'),
 };

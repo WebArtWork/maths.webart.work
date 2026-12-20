@@ -37,8 +37,8 @@ for (const scope of ['mixed', ...groups]) {
 				assert.ok(found, `unknown template in ${id}`);
 				assert.ok(scope === 'mixed' || found.group === scope, `${id} is not in ${scope}`);
 				assert.ok(Number.isInteger(Number(problemSeed)) && Number(problemSeed) > 0, `bad seed in ${id}`);
-				assert.ok(found.level >= level, `${scope}/${count}/${seed}: problems are not from easy to hard`);
-				level = found.level;
+				assert.ok(found.rating >= level, `${scope}/${count}/${seed}: problems are not from easy to hard`);
+				level = found.rating;
 			}
 			// a round shows every problem type of its topic once before repeating one
 			const types = scope === 'mixed' ? TEMPLATES.length : TEMPLATES.filter((template) => template.group === scope).length;

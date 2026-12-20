@@ -1,5 +1,12 @@
 [
 	{
+		"id": "basics",
+		"label": "Arithmetic",
+		"labelUa": "Арифметика",
+		"from": 27,
+		"to": 27
+	},
+	{
 		"id": "numbers",
 		"label": "Numbers and expressions",
 		"labelUa": "Числа та вирази",

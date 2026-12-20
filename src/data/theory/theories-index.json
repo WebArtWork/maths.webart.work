@@ -206,5 +206,13 @@
 			"en": "Statistics: mean, median and mode",
 			"ua": "Статистика: середнє, медіана та мода"
 		}
+	},
+	{
+		"n": 27,
+		"slug": "027-arithmetic-with-whole-numbers",
+		"title": {
+			"en": "Arithmetic with whole numbers",
+			"ua": "Арифметика цілих чисел"
+		}
 	}
 ]

@@ -64,7 +64,7 @@ export class PracticeService {
 			theory: template.theory,
 			group: template.group,
 			level: template.level,
-			rating: 700 + 200 * template.level,
+			rating: template.rating,
 			kind: template.kind,
 			...made,
 		};
@@ -82,8 +82,8 @@ export class PracticeService {
 		const pool = TEMPLATES.filter((template) => scope === 'mixed' || template.group === scope);
 		if (!pool.length) return null;
 		const rating = this._state().rating;
-		// weight each template by how close its level is to the learner's rating
-		const weighted = pool.map((template) => ({ template, weight: 1 / (1 + Math.abs(700 + 200 * template.level - rating) / 150) }));
+		// weight each template by how close its rating is to the learner's: a bell curve, so a beginner is not given hard problems
+		const weighted = pool.map((template) => ({ template, weight: Math.max(0.001, Math.exp(-(((template.rating - rating) / 150) ** 2))) }));
 		const recent = new Set(avoid.map((id) => id.split(':')[0]));
 		const fresh = weighted.filter((item) => !recent.has(item.template.id));
 		const options = fresh.length ? fresh : weighted;

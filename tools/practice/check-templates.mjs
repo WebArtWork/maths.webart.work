@@ -29,6 +29,16 @@ const numbersIn = (text) => [...text.matchAll(/-?\d+/g)].map((m) => Number(m[0])
 // independent solvers for some templates: they read the numbers back from the text
 const independent = {
 	'divisor-count': (p) => divisors(numbersIn(p.text.en)[0]).length,
+	'add-to-20': (p) => numbersIn(p.text.en).reduce((a, b) => a + b, 0),
+	'add-to-100': (p) => numbersIn(p.text.en).reduce((a, b) => a + b, 0),
+	'add-3-digit': (p) => numbersIn(p.text.en).reduce((a, b) => a + b, 0),
+	'subtract-to-20': (p) => { const [a, b] = numbersIn(p.text.en.replace('\u2212', ' ')); return a - b; },
+	'subtract-to-100': (p) => { const [a, b] = numbersIn(p.text.en.replace('\u2212', ' ')); return a - b; },
+	'times-table': (p) => numbersIn(p.text.en).reduce((a, b) => a * b, 1),
+	'multiply-2-digit': (p) => numbersIn(p.text.en).reduce((a, b) => a * b, 1),
+	'division-table': (p) => { const [a, b] = numbersIn(p.text.en); return a / b; },
+	'divide-2-digit': (p) => { const [a, b] = numbersIn(p.text.en); return a / b; },
+	'order-of-operations': (p) => Function(`return ${p.text.en.replace('Calculate ', '').replace(/\.$/, '').replaceAll('\u00d7', '*').replaceAll('\u2212', '-')}`)(),
 	gcd: (p) => { const [a, b] = numbersIn(p.text.en); return gcd(a, b); },
 	lcm: (p) => { const [a, b] = numbersIn(p.text.en); return (a * b) / gcd(a, b); },
 	'percent-of': (p) => { const [pc, n] = numbersIn(p.text.en); return (n * pc) / 100; },

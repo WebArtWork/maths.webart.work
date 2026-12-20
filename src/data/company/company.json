@@ -2,23 +2,23 @@
 	"_id": "",
 	"name": "Maths",
 	"title": "Maths | Learn it, practise it, prove it",
-	"description": "26 maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice.",
+	"description": "27 maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice.",
 	"image": "https://maths.webart.work/logo.svg",
 	"siteUrl": "https://maths.webart.work",
 	"defaultSeo": {
 		"image": "/seo/maths.jpg",
 		"title": "Maths | Learn it, practise it, prove it",
-		"description": "26 maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice."
+		"description": "27 maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice."
 	},
 	"pageSeo": {
 		"/": {
 			"title": "Maths | Learn it, practise it, prove it",
-			"description": "26 maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice.",
+			"description": "27 maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice.",
 			"image": "/seo/maths.jpg"
 		},
 		"/theory": {
 			"title": "Maths theories",
-			"description": "Explore all 26 maths theories across 9 topics, from numbers and equations to geometry and probability.",
+			"description": "Explore all 27 maths theories across 10 topics, from numbers and equations to geometry and probability.",
 			"image": "/seo/maths.jpg"
 		},
 		"/theory/print/short": {
@@ -202,6 +202,11 @@
 		"/theory/026-statistics-mean-median-and-mode": {
 			"title": "Statistics: mean, median and mode",
 			"description": "Statistics describes a list of numbers with a few values. The mean is the sum of the numbers divided by how many there are. The median is the middle number after sorting, and the m",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/027-arithmetic-with-whole-numbers": {
+			"title": "Arithmetic with whole numbers",
+			"description": "Arithmetic is counting with four operations. Addition puts amounts together, subtraction takes one away, multiplication is repeated addition (3 × 4 means 4 + 4 + 4) and division sh",
 			"image": "/seo/maths.jpg"
 		}
 	},

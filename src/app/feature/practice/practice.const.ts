@@ -1,5 +1,5 @@
 /** Every new learner starts here; the rating never drops below the floor. */
-export const START_RATING = 1000;
+export const START_RATING = 400;
 export const MIN_RATING = 100;
 /** Answers played with the faster K, while the rating finds its level. */
 export const PROVISIONAL = 20;
@@ -18,14 +18,14 @@ export interface Rank {
 /** XP: 1 for every answer, 3 more for a correct one. It rewards the work and never moves the rating or the rank. */
 export const XP = { attempt: 1, correct: 3 } as const;
 
-/** A new learner starts at 1000, which is Adder. Problems are rated 900, 1100 and 1300 by level. */
+/** A new learner starts at 400 with problems like 5 + 12. School problems are rated 900, 1100 and 1300 by level. */
 export const RANKS: Rank[] = [
 	{ name: 'Counter', nameUa: 'Лічильник', from: 0 },
-	{ name: 'Adder', nameUa: 'Сумівник', from: 950 },
-	{ name: 'Multiplier', nameUa: 'Множник', from: 1050 },
-	{ name: 'Algebraist', nameUa: 'Алгебраїст', from: 1150 },
-	{ name: 'Analyst', nameUa: 'Аналітик', from: 1250 },
-	{ name: 'Mathematician', nameUa: 'Математик', from: 1350 },
+	{ name: 'Adder', nameUa: 'Сумівник', from: 500 },
+	{ name: 'Multiplier', nameUa: 'Множник', from: 700 },
+	{ name: 'Algebraist', nameUa: 'Алгебраїст', from: 900 },
+	{ name: 'Analyst', nameUa: 'Аналітик', from: 1100 },
+	{ name: 'Mathematician', nameUa: 'Математик', from: 1300 },
 ];
 
 export interface RankProgress {

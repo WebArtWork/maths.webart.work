@@ -11,16 +11,16 @@ export function roundProblems(seed: number, scope: string, count: number): strin
 	const pool = TEMPLATES.filter((template) => scope === 'mixed' || template.group === scope);
 	if (!pool.length) return [];
 	const rng = createRng(seed);
-	const ids: { id: string; level: number }[] = [];
+	const ids: { id: string; rating: number }[] = [];
 	// every problem type once before any repeats, so a round is varied
 	while (ids.length < count) {
 		for (const template of rng.shuffle(pool)) {
 			if (ids.length >= count) break;
-			ids.push({ id: `${template.id}:${rng.int(1, 999_999_999)}`, level: template.level });
+			ids.push({ id: `${template.id}:${rng.int(1, 999_999_999)}`, rating: template.rating });
 		}
 	}
-	// stable sort: easier first, ties keep the shuffled order
-	return ids.sort((a, b) => a.level - b.level).map((item) => item.id);
+	// stable sort by problem rating: easier first, ties keep the shuffled order
+	return ids.sort((a, b) => a.rating - b.rating).map((item) => item.id);
 }
 
 /**
