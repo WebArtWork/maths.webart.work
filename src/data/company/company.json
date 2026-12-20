@@ -34,6 +34,11 @@
 			"description": "Fresh maths problems every time, checked instantly, with a rating that follows your progress.",
 			"image": "/seo/maths.jpg"
 		},
+		"/climb": {
+			"title": "Maths climb",
+			"description": "Maths problems matched to your rank: solve one and you climb, miss one and you drop.",
+			"image": "/seo/maths.jpg"
+		},
 		"/online": {
 			"title": "Maths online",
 			"description": "Race your class on the same maths problems, run a class, and walk through the Maths World.",

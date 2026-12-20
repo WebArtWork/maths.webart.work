@@ -1,0 +1,78 @@
+<section class="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pb-10 pt-4 sm:px-6">
+	<header class="flex flex-col gap-2">
+		<h1 class="m-0! text-2xl font-semibold tracking-tight">{{ 'Climb' | t }}</h1>
+		<p class="max-w-xl text-sm leading-relaxed text-mute">
+			{{ 'Problems matched to your rank. Solve one and you climb, miss one and you drop, so the next problem always fits you.' | t }}
+		</p>
+	</header>
+
+	@if (ready()) {
+		<div class="ds-card flex flex-col gap-3 p-4" role="status">
+			<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+				<p class="m-0 text-lg font-semibold">{{ rankName() }}</p>
+				<p class="m-0 text-sm tabular-nums text-mute">{{ 'Rating' | t }} <strong class="text-fg">{{ rating() }}</strong></p>
+			</div>
+			<div class="h-2 overflow-hidden rounded-full bg-soft" aria-hidden="true">
+				<div class="h-full rounded-full bg-brand transition-[width] duration-500" [style.width.%]="rank().share * 100"></div>
+			</div>
+			<p class="m-0 text-xs text-mute">
+				@if (rank().next) {
+					{{ '{points} more to reach {rank}' | t: { points: rank().toNext, rank: nextName() } }}
+				} @else {
+					{{ 'You are at the top rank.' | t }}
+				}
+				· {{ 'In a row' | t }}: {{ run() }}
+			</p>
+		</div>
+	}
+
+	<label class="flex items-center gap-2 text-sm" for="climb-topic">
+		{{ 'Topic' | t }}
+		<select id="climb-topic" class="ds-select max-w-xs" (change)="setScope($event)">
+			<option value="mixed" [selected]="scope() === 'mixed'">{{ 'All topics' | t }}</option>
+			@for (topic of topics; track topic.id) {
+				<option [value]="topic.id" [selected]="scope() === topic.id">{{ lang() === 'ua' ? topic.ua : topic.en }}</option>
+			}
+		</select>
+	</label>
+
+	@if (problem(); as current) {
+		@if (outcome(); as result) {
+			<article class="ds-card flex flex-col gap-4 p-5 sm:p-6" role="status">
+				<p class="m-0 text-lg leading-relaxed">{{ current.text[lang()] }}</p>
+				<div class="flex flex-col gap-2 rounded-lg bg-soft p-4">
+					<p class="m-0 flex flex-wrap items-baseline gap-x-3 font-semibold">
+						{{ result.verdict.correct ? 'Correct' : (result.verdict.score > 0 ? 'Partly correct' : 'Not quite') | t }}
+						<span class="text-sm tabular-nums" [class.text-success]="result.delta > 0" [class.text-danger]="result.delta < 0">
+							{{ result.delta > 0 ? '+' : '' }}{{ result.delta }}
+						</span>
+					</p>
+					@if (result.rankChange === 'up') {
+						<p class="m-0 text-sm font-semibold">{{ 'Rank up' | t }}: {{ rankName() }}</p>
+					} @else if (result.rankChange === 'down') {
+						<p class="m-0 text-sm font-semibold">{{ 'Rank down' | t }}: {{ rankName() }}</p>
+					}
+					@if (!result.verdict.correct) {
+						<p class="m-0 text-sm">{{ 'Correct answer' | t }}: <strong>{{ correctText() }}</strong></p>
+					}
+					<p class="m-0 text-sm leading-relaxed">{{ current.solution[lang()] }}</p>
+					@if (theorySlug(); as slug) {
+						<a class="self-start text-sm underline underline-offset-4" [routerLink]="['/theory', slug]">{{ 'Read the theory' | t }} →</a>
+					}
+				</div>
+				<div class="flex flex-wrap gap-2">
+					<button class="ds-btn ds-btn-primary" type="button" (click)="next()">{{ 'Next' | t }}</button>
+				</div>
+			</article>
+		} @else {
+			<app-problem-card [problem]="current" (submitted)="answered($event)" />
+			<div>
+				<button class="ds-btn ds-btn-outline" type="button" (click)="giveUp()">{{ 'I do not know' | t }}</button>
+			</div>
+		}
+	} @else if (ready()) {
+		<div class="ds-card items-start gap-3 p-5">
+			<p>{{ 'No problems for this topic yet.' | t }}</p>
+		</div>
+	}
+</section>

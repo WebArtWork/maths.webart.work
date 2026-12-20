@@ -40,7 +40,8 @@ export class PracticeService {
 	readonly rating = computed(() => this._state().rating);
 	readonly answered = computed(() => this._state().answered);
 	readonly xp = computed(() => this._state().xp);
-	readonly rank = computed(() => rankOf(this._state().xp));
+	/** Follows the rating: it goes up with solved problems and down with missed ones. */
+	readonly rank = computed(() => rankOf(this._state().rating));
 	readonly streak = computed(() => {
 		const { streak, lastDay } = this._state();
 		const today = dayKey(Date.now());

@@ -11,38 +11,39 @@ export const ROUND_SIZE = 10;
 export interface Rank {
 	name: string;
 	nameUa: string;
-	/** XP needed to reach it. */
+	/** The rating needed to reach it: the rank follows the rating, so it drops when the rating does. */
 	from: number;
 }
 
-/** XP: 1 for every answer, 3 more for a correct one. It rewards the work, never moves the rating. */
+/** XP: 1 for every answer, 3 more for a correct one. It rewards the work and never moves the rating or the rank. */
 export const XP = { attempt: 1, correct: 3 } as const;
 
+/** A new learner starts at 1000, which is Adder. Problems are rated 900, 1100 and 1300 by level. */
 export const RANKS: Rank[] = [
 	{ name: 'Counter', nameUa: 'Лічильник', from: 0 },
-	{ name: 'Adder', nameUa: 'Сумівник', from: 100 },
-	{ name: 'Multiplier', nameUa: 'Множник', from: 300 },
-	{ name: 'Algebraist', nameUa: 'Алгебраїст', from: 700 },
-	{ name: 'Analyst', nameUa: 'Аналітик', from: 1500 },
-	{ name: 'Mathematician', nameUa: 'Математик', from: 3000 },
+	{ name: 'Adder', nameUa: 'Сумівник', from: 950 },
+	{ name: 'Multiplier', nameUa: 'Множник', from: 1050 },
+	{ name: 'Algebraist', nameUa: 'Алгебраїст', from: 1150 },
+	{ name: 'Analyst', nameUa: 'Аналітик', from: 1250 },
+	{ name: 'Mathematician', nameUa: 'Математик', from: 1350 },
 ];
 
 export interface RankProgress {
 	rank: Rank;
 	next: Rank | null;
-	/** XP still needed for the next rank; 0 at the top. */
+	/** Rating still needed for the next rank; 0 at the top. */
 	toNext: number;
 	/** Share of the way from this rank to the next, 0 to 1; 1 at the top. */
 	share: number;
 }
 
-export function rankOf(xp: number): RankProgress {
+export function rankOf(rating: number): RankProgress {
 	let index = 0;
-	while (RANKS[index + 1] && xp >= RANKS[index + 1].from) index++;
+	while (RANKS[index + 1] && rating >= RANKS[index + 1].from) index++;
 	const rank = RANKS[index];
 	const next = RANKS[index + 1] ?? null;
 	if (!next) return { rank, next, toNext: 0, share: 1 };
-	return { rank, next, toNext: next.from - xp, share: (xp - rank.from) / (next.from - rank.from) };
+	return { rank, next, toNext: next.from - rating, share: (rating - rank.from) / (next.from - rank.from) };
 }
 
 /**

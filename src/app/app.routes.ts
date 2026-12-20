@@ -87,6 +87,11 @@ export const routes: Routes = [
 		],
 	},
 	{
+		path: 'climb',
+		data: page('/climb', 'Climb'),
+		loadComponent: () => import('./pages/climb/climb.component').then((m) => m.ClimbComponent),
+	},
+	{
 		path: 'online',
 		data: page('/online', 'Online'),
 		loadComponent: () => import('./pages/online/online.component').then((m) => m.OnlineComponent),

@@ -275,5 +275,13 @@
 	"{count} min": "{count} хв",
 	"{count} problem|{count} problems": "{count} задача|{count} задачі|{count} задач",
 	"Class": "Клас",
-	"Tournament": "Турнір"
+	"Tournament": "Турнір",
+	"Climb": "Сходження",
+	"Problems matched to your rank. Solve one and you climb, miss one and you drop, so the next problem always fits you.": "Задачі під ваш ранг. Розв’язали задачу, піднімаєтеся, помилилися, опускаєтеся, тож наступна задача завжди вам по силах.",
+	"{points} more to reach {rank}": "Ще {points}, щоб досягти рангу «{rank}»",
+	"You are at the top rank.": "Ви на найвищому ранзі.",
+	"In a row": "Поспіль",
+	"Rank up": "Ранг підвищено",
+	"Rank down": "Ранг знижено",
+	"I do not know": "Не знаю"
 }
