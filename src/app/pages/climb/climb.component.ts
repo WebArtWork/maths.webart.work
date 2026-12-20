@@ -6,7 +6,7 @@ import { TPipe } from '../../feature/i18n/t.pipe';
 import { Problem } from '../../feature/practice/practice.interface';
 import { PracticeService } from '../../feature/practice/practice.service';
 import { answerText, Verdict } from '../../feature/practice/practice.util';
-import { THEORY_GROUPS, theoryByNumber } from '../../feature/theory/theory.catalog';
+import { theoryByNumber } from '../../feature/theory/theory.catalog';
 import { langOf } from '../../feature/theory/theory.util';
 
 /** What the last answer did: how far the rating moved, and whether the rank changed with it. */
@@ -32,21 +32,12 @@ export class ClimbComponent {
 	protected readonly lang = computed(() => langOf(this._i18n.language()));
 	protected readonly rating = this._practice.rating;
 	protected readonly rank = this._practice.rank;
-	protected readonly topics = THEORY_GROUPS.map((group) => ({ id: group.id, en: group.label, ua: group.labelUa ?? group.label }));
 
 	protected readonly ready = signal(false);
-	protected readonly scope = signal('mixed');
 	protected readonly problem = signal<Problem | null>(null);
 	protected readonly outcome = signal<Outcome | null>(null);
-	/** Correct answers in a row this visit. */
-	protected readonly run = signal(0);
-	protected readonly best = signal(0);
 
 	protected readonly rankName = computed(() => (this.lang() === 'ua' ? this.rank().rank.nameUa : this.rank().rank.name));
-	protected readonly nextName = computed(() => {
-		const next = this.rank().next;
-		return next ? (this.lang() === 'ua' ? next.nameUa : next.name) : '';
-	});
 	protected readonly correctText = computed(() => {
 		const problem = this.problem();
 		return problem ? answerText(problem) : '';
@@ -62,12 +53,6 @@ export class ClimbComponent {
 			this.ready.set(true);
 			this._load();
 		});
-	}
-
-	protected setScope(event: Event) {
-		this.scope.set((event.target as HTMLSelectElement).value);
-		this._seen.length = 0;
-		this._load();
 	}
 
 	protected answered(verdict: Verdict) {
@@ -91,17 +76,11 @@ export class ClimbComponent {
 		this._practice.record(problem, verdict);
 		const rankAfter = this.rank().rank.from;
 		this.outcome.set({ verdict, delta: this.rating() - before, rankChange: rankAfter > rankBefore ? 'up' : rankAfter < rankBefore ? 'down' : null });
-		if (verdict.correct) {
-			this.run.update((count) => count + 1);
-			this.best.update((best) => Math.max(best, this.run()));
-		} else {
-			this.run.set(0);
-		}
 	}
 
 	private _load() {
 		this.outcome.set(null);
-		const problem = this._practice.next(this.scope(), this._seen.slice(-5));
+		const problem = this._practice.next('mixed', this._seen.slice(-5));
 		this.problem.set(problem);
 		if (problem) this._seen.push(problem.id);
 	}
