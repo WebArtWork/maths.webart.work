@@ -19,7 +19,7 @@ export interface Problem {
 	/** The topic id from content/theory-groups.json. */
 	group: string;
 	level: number;
-	/** A rating of the problem, like a player's: 300 for 5 + 12, 900, 1100 and 1300 for the three levels of school maths. */
+	/** A rating of the problem, like a player's: 1000 for 5 + 12 up to 1500 for early arithmetic, then 1600, 1800 and 2000 for the three levels of school maths. */
 	rating: number;
 	kind: ProblemKind;
 	text: Bilingual;
@@ -36,7 +36,7 @@ export interface Template {
 	group: string;
 	/** 0 for early arithmetic, 1 to 3 for the rest. */
 	level: number;
-	/** 700 + 200 * level, or set by hand for the early arithmetic. */
+	/** 1400 + 200 * level, or set by hand (1000 to 1500) for the early arithmetic. */
 	rating: number;
 	kind: ProblemKind;
 	make(rng: Rng): Pick<Problem, 'text' | 'solution' | 'answer' | 'options'>;

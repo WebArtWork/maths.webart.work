@@ -61,9 +61,9 @@ const TRIPLES: [number, number, number][] = [
 ];
 
 type Make = Template['make'];
-const t = (id: string, theory: number, group: string, level: 1 | 2 | 3, kind: Template['kind'], make: Make): Template => ({ id, theory, group, level, rating: 700 + 200 * level, kind, make });
-/** Early arithmetic (theory 27): level 0, rated by hand, from 300 for 5 + 12 upward. */
-const early = (id: string, rating: number, kind: Template['kind'], make: Make): Template => ({ id, theory: 27, group: 'basics', level: 0, rating, kind, make });
+const t = (id: string, theory: number, group: string, level: 1 | 2 | 3, kind: Template['kind'], make: Make): Template => ({ id, theory, group, level, rating: 1400 + 200 * level, kind, make });
+/** Early arithmetic (theory 27): level 0, rated by hand from 1000 (5 + 12) to 1500. `offset` is 0 to 500 above the start. */
+const early = (id: string, offset: number, kind: Template['kind'], make: Make): Template => ({ id, theory: 27, group: 'basics', level: 0, rating: 1000 + (offset - 300), kind, make });
 
 /** Random distinct integers. */
 function distinct(rng: Rng, count: number, a: number, b: number): number[] {

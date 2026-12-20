@@ -104,7 +104,7 @@ export class PracticeService {
 		if (verdict.unreadable) return;
 		const now = Date.now();
 		const state = structuredClone(this._state());
-		state.rating += ratingChange(state.rating, state.answered, problem.rating, verdict.score);
+		state.rating += ratingChange(state.rating, problem.rating, verdict.score);
 		state.rating = Math.max(MIN_RATING, state.rating);
 		state.answered += 1;
 		state.xp += XP.attempt + (verdict.correct ? XP.correct : 0);
