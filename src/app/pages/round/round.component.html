@@ -1,0 +1,131 @@
+<section class="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pb-10 pt-4 sm:px-6">
+	@if (user() === null) {
+		<div class="ds-card items-start gap-3 p-5">
+			<p>{{ 'Sign in to race with your class.' | t }}</p>
+			<a class="ds-btn ds-btn-primary" routerLink="/sign-in" [queryParams]="{ next: '/round/' + classId }">{{ 'Sign in' | t }}</a>
+		</div>
+	} @else if (loading()) {
+		<div class="h-40 animate-pulse rounded-xl bg-soft" role="status" [attr.aria-label]="'Loading' | t"></div>
+	} @else if (failed() || !item()) {
+		<div class="ds-card items-start gap-3 p-5" role="alert">
+			<p>{{ 'We could not open this race.' | t }}</p>
+			<a class="ds-btn ds-btn-outline" routerLink="/online">{{ 'Online' | t }}</a>
+		</div>
+	} @else {
+		<header class="flex flex-wrap items-center justify-between gap-3">
+			<div class="flex min-w-0 flex-col gap-1">
+				<a class="text-sm underline underline-offset-4" [routerLink]="item()!.kind === 'class' ? ['/class', classId] : ['/online']">← {{ item()!.title }}</a>
+				<h1 class="m-0! text-xl font-semibold tracking-tight">{{ 'Race' | t }}</h1>
+			</div>
+			@if (round(); as round) {
+				<p class="m-0 text-sm text-mute">
+					{{ scopeName() }} · {{ '{count} problem|{count} problems' | t: { count: round.count } }}
+				</p>
+			}
+		</header>
+
+		@if (actionFailed()) {
+			<p class="rounded-xl border border-danger p-3 text-sm" role="alert">{{ 'Something went wrong. Check your connection and try again.' | t }}</p>
+		}
+
+		@switch (phase()) {
+			@case ('none') {
+				<div class="ds-card items-start gap-3 p-5">
+					@if (owner()) {
+						<p>{{ 'No race yet. Choose the topic and the number of problems, and start one.' | t }}</p>
+					} @else {
+						<p>{{ 'No race yet. Stay on this page: it opens when the organizer starts one.' | t }}</p>
+					}
+				</div>
+			}
+			@case ('ready') {
+				<div class="ds-card items-start gap-3 p-5" role="status">
+					<h2 class="m-0! text-lg font-semibold">{{ 'A race is open' | t }}</h2>
+					<p class="m-0 text-mute">
+						{{ 'Everyone gets the same problems. Most correct answers wins, then the fastest time. The clock starts when you press Start.' | t }}
+					</p>
+					<button class="ds-btn ds-btn-primary" type="button" [disabled]="busy()" (click)="begin()">{{ 'Start' | t }}</button>
+				</div>
+			}
+			@case ('playing') {
+				@if (me(); as me) {
+					<div class="flex items-baseline justify-between gap-3">
+						<p class="m-0 text-sm tabular-nums text-mute" role="status">{{ me.answered + 1 }} / {{ round()!.count }}</p>
+						<p class="m-0 text-2xl font-semibold tabular-nums" aria-live="off">{{ clock(elapsed()) }}</p>
+					</div>
+				}
+				@if (problem(); as current) {
+					<app-problem-card [problem]="current" (submitted)="answered($event)" />
+				}
+			}
+			@case ('done') {
+				<div class="ds-card items-start gap-2 p-5" role="status">
+					<h2 class="m-0! text-lg font-semibold">
+						{{ '{done} of {total} correct' | t: { done: me()!.correct, total: round()!.count } }}
+					</h2>
+					<p class="m-0 text-mute">{{ 'Your time' | t }}: <strong class="tabular-nums">{{ clock(elapsed()) }}</strong></p>
+					<p class="m-0 text-sm text-mute">{{ 'The ranking updates while others finish.' | t }}</p>
+				</div>
+			}
+			@case ('ended') {
+				<p class="m-0 text-sm text-mute" role="status">{{ 'This race is over.' | t }}</p>
+			}
+		}
+
+		@if (rows().length) {
+			<section class="flex flex-col gap-2" aria-labelledby="ranking">
+				<h2 id="ranking" class="m-0! font-semibold">{{ 'Ranking' | t }}</h2>
+				<ol class="m-0 list-none divide-y divide-line overflow-hidden rounded-xl border border-line bg-card p-0">
+					@for (row of rows(); track row.uid) {
+						<li class="flex items-center gap-3 px-4 py-3 text-sm" [class.bg-soft]="row.uid === user()?.uid">
+							<span class="w-6 shrink-0 text-center font-semibold tabular-nums">{{ row.rank }}</span>
+							<span class="min-w-0 flex-1 truncate">{{ row.name }}</span>
+							<span class="shrink-0 tabular-nums">{{ row.correct }}/{{ round()!.count }}</span>
+							<span class="w-16 shrink-0 text-right tabular-nums text-mute">
+								@if (row.timeMs !== null) {
+									{{ clock(row.timeMs) }}
+								} @else {
+									{{ row.answered }}…
+								}
+							</span>
+						</li>
+					}
+				</ol>
+				<p class="m-0 text-xs text-mute">{{ 'Ranked by correct answers, then by time.' | t }}</p>
+			</section>
+		}
+
+		@if (owner()) {
+			<section class="ds-card gap-3 p-4" aria-labelledby="organizer">
+				<h2 id="organizer" class="m-0! font-semibold">{{ 'Organizer' | t }}</h2>
+				@if (phase() === 'none' || phase() === 'ended') {
+					<div class="grid gap-3 sm:grid-cols-2">
+						<label class="flex flex-col gap-1 text-sm" for="round-scope">
+							{{ 'Topic' | t }}
+							<select id="round-scope" class="ds-select" (change)="setScope($event)">
+								<option value="mixed" [selected]="scope() === 'mixed'">{{ 'All topics' | t }}</option>
+								@for (topic of topics; track topic.id) {
+									<option [value]="topic.id" [selected]="scope() === topic.id">{{ lang() === 'ua' ? topic.ua : topic.en }}</option>
+								}
+							</select>
+						</label>
+						<label class="flex flex-col gap-1 text-sm" for="round-count">
+							{{ 'Problems' | t }}
+							<select id="round-count" class="ds-select" (change)="setCount($event)">
+								@for (size of sizes; track size) {
+									<option [value]="size" [selected]="count() === size">{{ size }}</option>
+								}
+							</select>
+						</label>
+					</div>
+					<button class="ds-btn ds-btn-primary self-start" type="button" [disabled]="busy()" (click)="open()">
+						{{ (phase() === 'ended' ? 'Start a new race' : 'Start a race') | t }}
+					</button>
+				} @else {
+					<p class="m-0 text-sm text-mute">{{ 'Players join by pressing Start. End the race when everyone is done.' | t }}</p>
+					<button class="ds-btn ds-btn-outline self-start" type="button" [disabled]="busy()" (click)="end()">{{ 'End the race' | t }}</button>
+				}
+			</section>
+		}
+	}
+</section>

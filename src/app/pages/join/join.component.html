@@ -1,0 +1,29 @@
+<section class="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pb-8 pt-6 sm:px-6">
+	@if (user() === null) {
+		<div class="ds-card items-start gap-3 p-5">
+			<h1 class="m-0! text-xl font-semibold tracking-tight">{{ 'You are invited' | t }}</h1>
+			<p class="text-mute">{{ 'Sign in to join.' | t }}</p>
+			<a class="ds-btn ds-btn-primary" routerLink="/sign-in" [queryParams]="{ next }">{{ 'Sign in' | t }}</a>
+		</div>
+	} @else if (loading()) {
+		<div class="h-40 animate-pulse rounded-xl bg-soft" role="status" [attr.aria-label]="'Loading' | t"></div>
+	} @else if (missing()) {
+		<div class="ds-card items-start gap-3 p-5">
+			<h1 class="m-0! text-xl font-semibold tracking-tight">{{ 'Invitation not found' | t }}</h1>
+			<p class="text-mute">{{ 'The link may be wrong, or the organizer closed it.' | t }}</p>
+			<a class="ds-btn ds-btn-outline" routerLink="/online">{{ 'Online' | t }}</a>
+		</div>
+	} @else if (item(); as invite) {
+		<div class="ds-card items-start gap-3 p-5">
+			<p class="m-0 text-sm text-mute">{{ (invite.kind === 'class' ? 'You are invited to a class' : 'You are invited to a tournament') | t }}</p>
+			<h1 class="m-0! text-xl font-semibold tracking-tight [overflow-wrap:anywhere]">{{ invite.title }}</h1>
+			@if (invite.ownerName) {
+				<p class="m-0 text-sm"><span class="text-mute">{{ 'Organizer' | t }}:</span> {{ invite.ownerName }}</p>
+			}
+			@if (failed()) {
+				<p class="text-sm text-danger" role="alert">{{ 'Could not join. Check your connection and try again.' | t }}</p>
+			}
+			<button class="ds-btn ds-btn-primary" type="button" [disabled]="joining()" (click)="join()">{{ (joining() ? 'Joining…' : 'Join') | t }}</button>
+		</div>
+	}
+</section>

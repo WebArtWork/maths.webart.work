@@ -1,0 +1,151 @@
+<form #form class="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 pb-8 pt-4 sm:px-6" novalidate (submit)="submit($event)">
+	@if (loadFailed()) {
+		<p class="rounded-xl border border-danger p-4 text-sm" role="alert">{{ 'We could not open this class.' | t }}</p>
+	}
+
+	<h1 class="m-0! text-xl font-semibold tracking-tight">{{ (editing ? 'Edit class' : 'Create class') | t }}</h1>
+
+	<div>
+		<label class="ds-label" for="class-title">{{ 'Name' | t }}</label>
+		<input
+			id="class-title"
+			class="ds-input"
+			type="text"
+			autocomplete="off"
+			[value]="title()"
+			[attr.aria-invalid]="submitted() && errors()['title'] ? 'true' : null"
+			[attr.aria-describedby]="submitted() && errors()['title'] ? 'class-title-error' : null"
+			(input)="title.set(value($event))"
+		/>
+		@if (submitted() && errors()['title']; as error) {
+			<p id="class-title-error" class="mt-1 text-sm text-danger" role="alert">{{ error | t }}</p>
+		}
+	</div>
+
+	<div>
+		<label class="ds-label" for="class-topic">{{ 'Topic' | t }}</label>
+		<select id="class-topic" class="ds-select" (change)="topic.set(value($event))">
+			<option value="mixed" [selected]="topic() === 'mixed'">{{ 'All topics' | t }}</option>
+			@for (item of topics; track item.id) {
+				<option [value]="item.id" [selected]="topic() === item.id">{{ lang() === 'ua' ? item.ua : item.en }}</option>
+			}
+		</select>
+	</div>
+
+	<label class="flex min-h-11 items-center gap-3">
+		<input type="checkbox" class="size-5 accent-brand" [checked]="weekly()" (change)="weekly.set(checked($event))" />
+		{{ 'Weekly' | t }}
+	</label>
+
+	@if (weekly()) {
+		<div
+			role="group"
+			aria-labelledby="class-days-label"
+			[attr.aria-invalid]="submitted() && errors()['days'] ? 'true' : null"
+			[attr.aria-describedby]="submitted() && errors()['days'] ? 'class-days-error' : null"
+		>
+			<p id="class-days-label" class="ds-label">{{ 'Week day' | t }}</p>
+			<div class="grid grid-cols-7 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
+				@for (day of weekdaysShort; track day; let index = $index) {
+					<button
+						class="ds-chip min-w-0 justify-center px-0 sm:min-w-11 sm:px-3"
+						type="button"
+						[attr.aria-pressed]="days().includes(index)"
+						[attr.aria-label]="weekdays[index] | t"
+						(click)="toggleDay(index)"
+					>
+						{{ day | t }}
+					</button>
+				}
+			</div>
+			@if (submitted() && errors()['days']; as error) {
+				<p id="class-days-error" class="mt-1 text-sm text-danger" role="alert">{{ error | t }}</p>
+			}
+		</div>
+
+		<div class="grid grid-cols-2 gap-2 sm:gap-4">
+			<div class="flex min-w-0 flex-col justify-end">
+				<label class="ds-label" for="class-time">{{ 'Start time' | t }}</label>
+				<input
+					id="class-time"
+					class="ds-input !px-2 sm:!px-3"
+					type="time"
+					[value]="time()"
+					[attr.aria-invalid]="submitted() && errors()['time'] ? 'true' : null"
+					(input)="time.set(value($event))"
+				/>
+			</div>
+			<div class="flex min-w-0 flex-col justify-end">
+				<label class="ds-label" for="class-duration">{{ 'Length' | t }}</label>
+				<select id="class-duration" class="ds-select !px-2 sm:!px-3" (change)="duration.set(+value($event))">
+					@for (minutes of durations; track minutes) {
+						<option [value]="minutes" [selected]="duration() === minutes">{{ '{count} min' | t: { count: minutes } }}</option>
+					}
+				</select>
+			</div>
+			@if (submitted() && errors()['time']; as error) {
+				<p class="col-span-2 text-sm text-danger" role="alert">{{ error | t }}</p>
+			}
+		</div>
+	}
+
+	<fieldset class="m-0 flex flex-col gap-3 border-0 p-0">
+		<legend class="ds-label">{{ 'Who can join' | t }}</legend>
+		<label class="flex min-h-11 items-center gap-3">
+			<input type="radio" name="join" class="size-5 accent-brand" [checked]="joinByLink()" (change)="joinByLink.set(true)" />
+			{{ 'Anyone with the invite link' | t }}
+		</label>
+		<label class="flex min-h-11 items-center gap-3">
+			<input type="radio" name="join" class="size-5 accent-brand" [checked]="!joinByLink()" (change)="joinByLink.set(false)" />
+			{{ 'Only the people I list by email' | t }}
+		</label>
+	</fieldset>
+
+	@if (!joinByLink()) {
+		<div>
+			<label class="ds-label" for="class-email">{{ 'Class mates' | t }}</label>
+			<div class="flex items-start gap-2">
+				<input
+					id="class-email"
+					class="ds-input min-w-0 flex-1"
+					type="email"
+					inputmode="email"
+					autocomplete="off"
+					spellcheck="false"
+					placeholder="name@example.com"
+					[value]="emailDraft()"
+					[attr.aria-invalid]="emailError() ? 'true' : null"
+					[attr.aria-describedby]="emailError() ? 'class-email-error' : null"
+					(input)="setEmailDraft(value($event))"
+					(keydown.enter)="$event.preventDefault(); addEmail()"
+				/>
+				<button class="ds-btn ds-btn-outline h-11 shrink-0 px-4" type="button" (click)="addEmail()">{{ 'Add' | t }}</button>
+			</div>
+			@if (emailError()) {
+				<p id="class-email-error" class="mt-1 text-sm text-danger" role="alert">{{ emailError() | t }}</p>
+			}
+			@if (emails().length) {
+				<ul class="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line bg-card" [attr.aria-label]="'Class mates' | t">
+					@for (email of emails(); track email) {
+						<li class="flex items-center justify-between gap-2 py-0.5 pl-4 pr-1">
+							<span class="min-w-0 truncate text-sm">{{ email }}</span>
+							<button class="ds-btn ds-btn-ghost size-11 shrink-0 !p-0" type="button" [attr.aria-label]="'Remove {email}' | t: { email: email }" (click)="removeEmail(email)">
+								<span aria-hidden="true" class="text-lg">×</span>
+							</button>
+						</li>
+					}
+				</ul>
+			}
+		</div>
+	}
+
+	@if (saveFailed()) {
+		<p class="text-sm text-danger" role="alert">{{ 'Could not save the class. Try again.' | t }}</p>
+	}
+
+	<div class="flex sm:justify-end">
+		<button class="ds-btn ds-btn-primary h-11 px-5 max-sm:w-full" type="submit" [disabled]="saving() || loading() || loadFailed()">
+			{{ (saving() ? 'Saving…' : editing ? 'Save changes' : 'Create class') | t }}
+		</button>
+	</div>
+</form>

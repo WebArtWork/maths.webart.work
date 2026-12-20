@@ -8,7 +8,8 @@
 		"build:seo": "npm run theories:import && npm run build && node tools/seo/generate-static-seo.mjs && node tools/theory/verify-theories.mjs --built",
 		"theories:import": "node tools/theory/import-theories.mjs",
 		"check:content": "node tools/theory/verify-theories.mjs",
-		"check:practice": "node tools/practice/check-templates.mjs"
+		"check:practice": "node tools/practice/check-templates.mjs",
+		"check:rounds": "node tools/practice/check-rounds.mjs"
 	},
 	"dependencies": {
 		"@angular/aria": "^22.3.2",

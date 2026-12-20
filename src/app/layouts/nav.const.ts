@@ -12,4 +12,10 @@ export const NAV_LINKS: NavLink[] = [
 	{ label: 'Home', path: '/', icon: 'library', matches: ['/'] },
 	{ label: 'Theory', path: '/theory', icon: 'study' },
 	{ label: 'Practice', path: '/practice', icon: 'check' },
+	{
+		label: 'Online',
+		path: '/online',
+		icon: 'globe',
+		matches: ['/online', '/class', '/tournament', '/join', '/round', '/world'],
+	},
 ];

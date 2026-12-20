@@ -34,6 +34,16 @@
 			"description": "Fresh maths problems every time, checked instantly, with a rating that follows your progress.",
 			"image": "/seo/maths.jpg"
 		},
+		"/online": {
+			"title": "Maths online",
+			"description": "Race your class on the same maths problems, run a class, and walk through the Maths World.",
+			"image": "/seo/maths.jpg"
+		},
+		"/world": {
+			"title": "Maths World",
+			"description": "Walk through a hall with a room for every maths topic: read the theories and solve problems at the tables.",
+			"image": "/seo/maths.jpg"
+		},
 		"/privacy": {
 			"title": "Privacy policy",
 			"description": "How Maths handles account information and study progress.",

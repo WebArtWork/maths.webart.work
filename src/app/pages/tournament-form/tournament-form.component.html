@@ -1,0 +1,42 @@
+<form class="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 pb-8 pt-4 sm:px-6" novalidate (submit)="submit($event)">
+	<div>
+		<h1 class="m-0! text-xl font-semibold tracking-tight">{{ 'New tournament' | t }}</h1>
+		<p class="mt-1 text-sm text-mute">{{ 'Everyone solves the same problems. The most correct answers wins, and time decides a tie.' | t }}</p>
+	</div>
+
+	<div>
+		<label class="ds-label" for="tournament-title">{{ 'Name' | t }}</label>
+		<input
+			id="tournament-title"
+			class="ds-input"
+			type="text"
+			autocomplete="off"
+			maxlength="200"
+			[value]="title()"
+			[attr.aria-invalid]="submitted() && !title().trim() ? 'true' : null"
+			(input)="title.set(value($event))"
+		/>
+		@if (submitted() && !title().trim()) {
+			<p class="mt-1 text-sm text-danger" role="alert">{{ 'Enter a name for the tournament.' | t }}</p>
+		}
+	</div>
+
+	<div>
+		<label class="ds-label" for="tournament-topic">{{ 'Topic' | t }}</label>
+		<select id="tournament-topic" class="ds-select" (change)="topic.set(value($event))">
+			<option value="mixed" [selected]="topic() === 'mixed'">{{ 'All topics' | t }}</option>
+			@for (item of topics; track item.id) {
+				<option [value]="item.id" [selected]="topic() === item.id">{{ lang() === 'ua' ? item.ua : item.en }}</option>
+			}
+		</select>
+	</div>
+
+	@if (failed()) {
+		<p class="text-sm text-danger" role="alert">{{ 'Could not create the tournament. Try again.' | t }}</p>
+	}
+
+	<div class="flex flex-wrap gap-2 sm:justify-end">
+		<a class="ds-btn ds-btn-outline h-11 px-5" routerLink="/online">{{ 'Cancel' | t }}</a>
+		<button class="ds-btn ds-btn-primary h-11 px-5" type="submit" [disabled]="saving()">{{ (saving() ? 'Creating…' : 'Create tournament') | t }}</button>
+	</div>
+</form>

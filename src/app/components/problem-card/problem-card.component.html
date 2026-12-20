@@ -1,0 +1,40 @@
+<article class="ds-card flex flex-col gap-5 p-5 sm:p-6">
+	<p class="m-0 text-lg leading-relaxed">{{ problem().text[lang()] }}</p>
+
+	@if (problem().kind === 'number' || problem().kind === 'roots') {
+		<label class="flex flex-col gap-2 text-sm" for="answer">
+			{{ 'Your answer' | t }}
+			<input
+				#field
+				id="answer"
+				class="ds-input"
+				type="text"
+				inputmode="text"
+				autocomplete="off"
+				[value]="typed()"
+				(input)="onType($event)"
+				(keydown.enter)="submit()"
+			/>
+		</label>
+		@if (hint()) {
+			<p class="m-0 text-sm text-mute" role="alert">{{ 'Enter a number such as 3, 2.5 or 3/4.' | t }}</p>
+		}
+	} @else {
+		<fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
+			<legend class="sr-only">{{ 'Options' | t }}</legend>
+			@for (option of problem().options; track $index) {
+				<label class="flex cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2.5">
+					<input [type]="problem().kind === 'choice' ? 'radio' : 'checkbox'" name="option" [checked]="chosen().includes($index)" (change)="toggle($index)" />
+					<span class="text-base">{{ option }}</span>
+				</label>
+			}
+		</fieldset>
+		@if (problem().kind === 'multi') {
+			<p class="m-0 text-sm text-mute">{{ 'Select every correct option.' | t }}</p>
+		}
+	}
+
+	<div class="flex flex-wrap gap-2">
+		<button class="ds-btn ds-btn-primary" type="button" (click)="submit()">{{ 'Answer' | t }}</button>
+	</div>
+</article>

@@ -1,0 +1,182 @@
+<section class="absolute inset-0 overflow-hidden bg-[#dde6f6]">
+	<div #host class="absolute inset-0" role="img" [attr.aria-label]="'3D hall with a room for each maths topic' | t"></div>
+
+	<!-- where you are, and the way out -->
+	<header class="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-3 p-3 sm:p-4">
+		<div class="rounded-lg bg-[#10204f]/80 px-3 py-2 text-white shadow-lg backdrop-blur-sm">
+			<h1 class="m-0! text-base! font-semibold! text-white!">{{ 'Maths World' | t }}</h1>
+			<p class="m-0 text-xs text-[#d6e2fb]" role="status">{{ roomTitle() }}</p>
+			<p class="m-0 text-xs text-[#d6e2fb] tabular-nums">
+				{{ 'Studied' | t }} {{ studiedCount() }} / {{ count }} · {{ 'Solved' | t }} {{ solvedTables() }} / {{ count }}
+			</p>
+		</div>
+		<nav class="pointer-events-auto flex flex-wrap items-center gap-2">
+			@if (mode() !== 'paused') {
+				<button type="button" class="rounded-lg bg-[#10204f]/80 px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm hover:bg-[#10204f]" (click)="pause()">{{ 'Pause' | t }}</button>
+			}
+			<a class="rounded-lg bg-[#10204f]/80 px-3 py-2 text-xs font-semibold text-white! no-underline! backdrop-blur-sm hover:bg-[#10204f]" routerLink="/practice">{{ 'Practice' | t }}</a>
+			<a class="rounded-lg bg-[#10204f]/80 px-3 py-2 text-xs font-semibold text-white! no-underline! backdrop-blur-sm hover:bg-[#10204f]" routerLink="/theory">{{ 'Theory' | t }}</a>
+		</nav>
+	</header>
+
+	@if (loading()) {
+		<div class="pointer-events-none absolute inset-0 grid place-items-center" role="status">
+			<p class="rounded-lg bg-[#10204f]/80 px-4 py-2 text-sm text-white!">{{ 'Loading' | t }}…</p>
+		</div>
+	} @else if (failed()) {
+		<div class="absolute inset-0 grid place-items-center p-4">
+			<div class="ds-card flex max-w-sm flex-col items-start gap-3 p-5" role="alert">
+				<h2 class="m-0! text-lg font-semibold">{{ 'The 3D world could not start' | t }}</h2>
+				<p class="m-0 text-sm text-mute">{{ 'Your browser may not support WebGL. The theories and practice work without it.' | t }}</p>
+				<div class="flex flex-wrap gap-2">
+					<a class="ds-btn ds-btn-primary" routerLink="/theory">{{ 'Theory' | t }}</a>
+					<a class="ds-btn ds-btn-outline" routerLink="/practice">{{ 'Practice' | t }}</a>
+				</div>
+			</div>
+		</div>
+	} @else {
+		@if (mode() === 'locked') {
+			<span class="pointer-events-none absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full bg-white ring-1 ring-[#10204f]/70" aria-hidden="true"></span>
+		}
+
+		<div class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 p-3 sm:p-5">
+			@if (mode() === 'paused' && !open()) {
+				<div class="pointer-events-auto flex max-w-md flex-col items-center gap-2 rounded-xl bg-[#10204f]/85 p-4 text-center text-white shadow-lg backdrop-blur-sm">
+					<button type="button" class="ds-btn ds-btn-primary" (click)="enter()">{{ 'Start walking' | t }}</button>
+					<p class="m-0 text-xs text-[#d6e2fb]">
+						{{ touch() ? ('Use the arrows to walk and drag to look around.' | t) : ('W A S D to walk, mouse to look, E to use, Esc to pause.' | t) }}
+					</p>
+				</div>
+			} @else if (near(); as station) {
+				@if (!open()) {
+					<div class="pointer-events-auto flex max-w-md flex-col items-center gap-2 rounded-xl bg-[#10204f]/85 p-3 text-center text-white shadow-lg backdrop-blur-sm">
+						<p class="m-0 text-sm">
+							{{ nearTheory()?.title?.[lang()] }}
+						</p>
+						<button type="button" class="ds-btn ds-btn-primary" (click)="use()">
+							{{ station.kind === 'table' ? ('Solve a problem' | t) : ('Read the theory' | t) }}
+							@if (!touch()) {
+								<kbd class="ml-1 rounded border border-white/60 px-1 text-xs">E</kbd>
+							}
+						</button>
+					</div>
+				}
+			}
+
+			@if (touch() && mode() === 'drag') {
+				<div class="pointer-events-auto absolute bottom-3 left-3 grid grid-cols-3 gap-1 select-none" role="group" [attr.aria-label]="'Walk' | t">
+					<span></span>
+					<button type="button" class="size-12 rounded-lg bg-[#10204f]/75 text-xl text-white active:bg-[#2f5fd0]" [attr.aria-label]="'Forward' | t" (pointerdown)="padPress('forward', true)" (pointerup)="padPress('forward', false)" (pointerleave)="padPress('forward', false)" (pointercancel)="padPress('forward', false)">▲</button>
+					<span></span>
+					<button type="button" class="size-12 rounded-lg bg-[#10204f]/75 text-xl text-white active:bg-[#2f5fd0]" [attr.aria-label]="'Left' | t" (pointerdown)="padPress('left', true)" (pointerup)="padPress('left', false)" (pointerleave)="padPress('left', false)" (pointercancel)="padPress('left', false)">◀</button>
+					<button type="button" class="size-12 rounded-lg bg-[#10204f]/75 text-xl text-white active:bg-[#2f5fd0]" [attr.aria-label]="'Back' | t" (pointerdown)="padPress('back', true)" (pointerup)="padPress('back', false)" (pointerleave)="padPress('back', false)" (pointercancel)="padPress('back', false)">▼</button>
+					<button type="button" class="size-12 rounded-lg bg-[#10204f]/75 text-xl text-white active:bg-[#2f5fd0]" [attr.aria-label]="'Right' | t" (pointerdown)="padPress('right', true)" (pointerup)="padPress('right', false)" (pointerleave)="padPress('right', false)" (pointercancel)="padPress('right', false)">▶</button>
+				</div>
+			}
+		</div>
+	}
+
+	<!-- a lectern or a table, opened as a page over the view -->
+	@if (open(); as station) {
+		<div class="absolute inset-0 z-20 grid place-items-center overflow-y-auto bg-[#10204f]/60 p-3 sm:p-4" (click)="close(false)">
+			<section
+				class="ds-card flex max-h-full w-full max-w-lg flex-col gap-4 overflow-y-auto p-5"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="world-dialog-title"
+				(click)="$event.stopPropagation()"
+				(keydown.escape)="close(false)"
+			>
+				@if (openTheory(); as theory) {
+					<header class="flex flex-col gap-1">
+						<p class="m-0 text-xs text-mute">{{ 'Theory' | t }} {{ theory.n }} · {{ roomTitle() }}</p>
+						<h2 id="world-dialog-title" class="m-0! text-lg font-semibold">{{ theory.title[lang()] }}</h2>
+					</header>
+
+					@if (station.kind === 'lectern') {
+						<p class="m-0 text-sm text-mute">{{ 'The lectern holds this theory: the short version, the rules, a worked example and the common mistakes.' | t }}</p>
+						<div class="flex flex-wrap gap-2">
+							<a class="ds-btn ds-btn-primary" [routerLink]="['/theory', theory.slug]">{{ 'Open the theory' | t }}</a>
+							<button type="button" class="ds-btn ds-btn-outline" (click)="close(true)">{{ 'Back to the world' | t }}</button>
+						</div>
+					} @else if (problem(); as current) {
+						@if (openSolved()) {
+							<p class="m-0 text-sm font-semibold text-ok">{{ 'This table is solved.' | t }}</p>
+						}
+						<p class="m-0 text-base leading-relaxed">{{ current.text[lang()] }}</p>
+
+						@if (current.kind === 'number' || current.kind === 'roots') {
+							<label class="flex flex-col gap-2 text-sm" for="world-answer">
+								{{ 'Your answer' | t }}
+								<input
+									#answer
+									id="world-answer"
+									class="ds-input"
+									type="text"
+									inputmode="text"
+									autocomplete="off"
+									[value]="typed()"
+									[disabled]="verdict() !== null"
+									(input)="onType($event)"
+									(keydown.enter)="verdict() ? next() : submit()"
+								/>
+							</label>
+							@if (unreadable()) {
+								<p class="m-0 text-sm text-mute" role="alert">{{ 'Enter a number such as 3, 2.5 or 3/4.' | t }}</p>
+							}
+						} @else {
+							<fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
+								<legend class="sr-only">{{ 'Options' | t }}</legend>
+								@for (option of current.options; track $index) {
+									<label class="flex cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2.5">
+										<input
+											[type]="current.kind === 'choice' ? 'radio' : 'checkbox'"
+											name="world-option"
+											[checked]="chosen().includes($index)"
+											[disabled]="verdict() !== null"
+											(change)="toggle($index)"
+										/>
+										<span class="text-base">{{ option }}</span>
+									</label>
+								}
+							</fieldset>
+							@if (current.kind === 'multi') {
+								<p class="m-0 text-sm text-mute">{{ 'Select every correct option.' | t }}</p>
+							}
+							@if (unreadable()) {
+								<p class="m-0 text-sm text-mute" role="alert">{{ 'Choose an answer first.' | t }}</p>
+							}
+						}
+
+						@if (verdict(); as result) {
+							<div class="flex flex-col gap-2 rounded-lg bg-soft p-4" role="status">
+								<p class="m-0 font-semibold">{{ result.correct ? 'Correct' : (result.score > 0 ? 'Partly correct' : 'Not quite') | t }}</p>
+								@if (!result.correct) {
+									<p class="m-0 text-sm">{{ 'Correct answer' | t }}: <strong>{{ correctText() }}</strong></p>
+								}
+								<p class="m-0 text-sm leading-relaxed">{{ current.solution[lang()] }}</p>
+							</div>
+						}
+
+						<div class="flex flex-wrap items-center gap-2">
+							@if (!verdict()) {
+								<button type="button" class="ds-btn ds-btn-primary" (click)="submit()">{{ 'Check' | t }}</button>
+								<button type="button" class="ds-btn ds-btn-outline" (click)="next()">{{ 'Skip' | t }}</button>
+							} @else {
+								<button type="button" class="ds-btn ds-btn-primary" (click)="next()">{{ 'Next' | t }}</button>
+							}
+							<button type="button" class="ds-btn ds-btn-outline" (click)="close(true)">{{ 'Back to the world' | t }}</button>
+						</div>
+						<a class="self-start text-sm underline underline-offset-4" [routerLink]="['/theory', theory.slug]">{{ 'Read the theory' | t }} →</a>
+					} @else {
+						<p class="m-0 text-sm text-mute">{{ 'No problems for this theory yet.' | t }}</p>
+						<div class="flex flex-wrap gap-2">
+							<a class="ds-btn ds-btn-primary" [routerLink]="['/theory', theory.slug]">{{ 'Open the theory' | t }}</a>
+							<button type="button" class="ds-btn ds-btn-outline" (click)="close(true)">{{ 'Back to the world' | t }}</button>
+						</div>
+					}
+				}
+			</section>
+		</div>
+	}
+</section>

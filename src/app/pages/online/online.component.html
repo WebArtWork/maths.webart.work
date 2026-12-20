@@ -1,0 +1,112 @@
+<section class="mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 pb-8 pt-4 sm:px-6">
+	<div>
+		<h1 class="m-0! text-xl font-semibold tracking-tight">{{ 'Online' | t }}</h1>
+		<p class="mt-0.5 text-sm text-mute">{{ 'Races, classes and the World.' | t }}</p>
+	</div>
+
+	<a class="ds-card flex-row! items-center justify-between gap-3 p-4 text-fg! no-underline hover:bg-soft" routerLink="/world">
+		<span>
+			<span class="block font-semibold">{{ 'World' | t }}</span>
+			<span class="block text-sm text-mute">{{ 'Walk through a hall with a room for every topic. Read its theories and solve problems at the tables.' | t }}</span>
+		</span>
+		<app-icon name="globe" />
+	</a>
+
+	@if (user() === null) {
+		<div class="ds-card items-start gap-3 p-5">
+			<p>{{ 'Sign in to race, and to join or lead a class.' | t }}</p>
+			<a class="ds-btn ds-btn-primary" routerLink="/sign-in" [queryParams]="{ next: '/online' }">{{ 'Sign in' | t }}</a>
+		</div>
+	} @else if (loading()) {
+		<div class="grid gap-4 lg:grid-cols-2" role="status" [attr.aria-label]="'Loading' | t">
+			<div class="h-48 animate-pulse rounded-xl bg-soft"></div>
+			<div class="h-48 animate-pulse rounded-xl bg-soft"></div>
+		</div>
+	} @else {
+		@if (failed()) {
+			<p class="rounded-xl border border-danger p-3 text-sm" role="alert">{{ 'Could not load your classes and tournaments. Check your connection and try again.' | t }}</p>
+		}
+
+		<div class="grid items-start gap-4 lg:grid-cols-2">
+			<section class="ds-card gap-3 p-4" aria-labelledby="tournaments">
+				<div class="flex items-center justify-between gap-2">
+					<h2 id="tournaments" class="m-0! font-semibold">{{ 'Tournaments' | t }}</h2>
+					<a class="ds-btn ds-btn-outline ds-btn-sm" routerLink="/tournament/create">{{ 'New tournament' | t }}</a>
+				</div>
+				@if (!tournaments().length) {
+					<p class="m-0 text-sm text-mute">{{ 'A tournament is a race on the same problems: the most correct answers wins, and the fastest time decides a tie. Start one and share the link.' | t }}</p>
+				} @else {
+					<ul class="m-0 list-none divide-y divide-line p-0">
+						@for (item of tournaments(); track item.id) {
+							<li class="flex items-center gap-2 py-2">
+								<a class="flex min-w-0 flex-1 flex-col gap-0.5 text-fg! no-underline" [routerLink]="['/round', item.id]">
+									<span class="font-medium [overflow-wrap:anywhere]">{{ item.title }}</span>
+									@if (racing().includes(item.id)) {
+										<span class="ds-badge self-start">{{ 'Race open' | t }}</span>
+									}
+								</a>
+								@if (item.ownerUid === user()?.uid) {
+									<button
+										class="ds-btn ds-btn-sm shrink-0"
+										[class]="confirmDelete() === item.id ? 'ds-btn-outline border-danger text-danger' : 'ds-btn-ghost text-mute'"
+										type="button"
+										[disabled]="deleting() === item.id"
+										(click)="remove(item)"
+										(blur)="confirmDelete.set(null)"
+									>
+										{{ (deleting() === item.id ? 'Deleting…' : confirmDelete() === item.id ? 'Tap again to delete' : 'Delete') | t }}
+									</button>
+								}
+							</li>
+						}
+					</ul>
+				}
+			</section>
+
+			<section class="ds-card gap-3 p-4" aria-labelledby="classes">
+				<div class="flex items-center justify-between gap-2">
+					<h2 id="classes" class="m-0! font-semibold">{{ 'Classes' | t }}</h2>
+					<a class="ds-btn ds-btn-outline ds-btn-sm" routerLink="/class/create">{{ 'Create class' | t }}</a>
+				</div>
+				@if (!groups().length) {
+					<p class="m-0 text-sm text-mute">{{ 'No classes yet. Create one to practise with your group, in races, every week.' | t }}</p>
+				} @else {
+					<ul class="m-0 list-none divide-y divide-line p-0">
+						@for (item of groups(); track item.id) {
+							<li class="flex items-center gap-2 py-2">
+								<a class="flex min-w-0 flex-1 flex-col gap-0.5 text-fg! no-underline" [routerLink]="['/class', item.id]">
+									<span class="flex flex-wrap items-center gap-x-2">
+										<span class="font-medium [overflow-wrap:anywhere]">{{ item.title }}</span>
+										<span class="ds-badge">{{ (item.ownerUid === user()?.uid ? 'Owner' : 'Member') | t }}</span>
+										@if (racing().includes(item.id)) {
+											<span class="ds-badge">{{ 'Race open' | t }}</span>
+										}
+									</span>
+									<span class="text-sm text-mute">
+										@if (item.weekly) {
+											{{ days(item) }}, {{ item.time }}
+										} @else {
+											{{ 'No fixed time' | t }}
+										}
+									</span>
+								</a>
+								@if (item.ownerUid === user()?.uid) {
+									<button
+										class="ds-btn ds-btn-sm shrink-0"
+										[class]="confirmDelete() === item.id ? 'ds-btn-outline border-danger text-danger' : 'ds-btn-ghost text-mute'"
+										type="button"
+										[disabled]="deleting() === item.id"
+										(click)="remove(item)"
+										(blur)="confirmDelete.set(null)"
+									>
+										{{ (deleting() === item.id ? 'Deleting…' : confirmDelete() === item.id ? 'Tap again to delete' : 'Delete') | t }}
+									</button>
+								}
+							</li>
+						}
+					</ul>
+				}
+			</section>
+		</div>
+	}
+</section>

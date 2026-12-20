@@ -87,6 +87,44 @@ export const routes: Routes = [
 		],
 	},
 	{
+		path: 'online',
+		data: page('/online', 'Online'),
+		loadComponent: () => import('./pages/online/online.component').then((m) => m.OnlineComponent),
+	},
+	{
+		path: 'world',
+		data: page('/world', 'World'),
+		loadComponent: () => import('./pages/world/world.component').then((m) => m.WorldComponent),
+	},
+	{ path: 'world/library', redirectTo: 'world' },
+	{
+		path: 'class/create',
+		canActivate: [authGuard],
+		data: { pageName: 'Class', meta: buildRouteMeta(companyProfile, '/online') },
+		loadComponent: () => import('./pages/class-form/class-form.component').then((m) => m.ClassFormComponent),
+	},
+	{
+		path: 'class/:id',
+		data: { pageName: 'Class', meta: buildRouteMeta(companyProfile, '/online') },
+		loadComponent: () => import('./pages/class-detail/class-detail.component').then((m) => m.ClassDetailComponent),
+	},
+	{
+		path: 'tournament/create',
+		canActivate: [authGuard],
+		data: { pageName: 'Tournament', meta: buildRouteMeta(companyProfile, '/online') },
+		loadComponent: () => import('./pages/tournament-form/tournament-form.component').then((m) => m.TournamentFormComponent),
+	},
+	{
+		path: 'join/:id',
+		data: { pageName: 'Join', meta: buildRouteMeta(companyProfile, '/online') },
+		loadComponent: () => import('./pages/join/join.component').then((m) => m.JoinComponent),
+	},
+	{
+		path: 'round/:id',
+		data: { pageName: 'Race', meta: buildRouteMeta(companyProfile, '/online') },
+		loadComponent: () => import('./pages/round/round.component').then((m) => m.RoundComponent),
+	},
+	{
 		path: 'privacy',
 		data: page('/privacy', 'Privacy'),
 		loadComponent: () =>

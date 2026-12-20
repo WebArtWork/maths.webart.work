@@ -108,6 +108,8 @@ company.pageSeo = {
 	'/theory/print/short': { title: 'Print short maths theories', robots: 'noindex, nofollow' },
 	'/theory/print/full': { title: 'Print full maths theories', robots: 'noindex, nofollow' },
 	'/practice': { title: 'Maths practice', description: 'Fresh maths problems every time, checked instantly, with a rating that follows your progress.', image },
+	'/online': { title: 'Maths online', description: 'Race your class on the same maths problems, run a class, and walk through the Maths World.', image },
+	'/world': { title: 'Maths World', description: 'Walk through a hall with a room for every maths topic: read the theories and solve problems at the tables.', image },
 	'/privacy': { title: 'Privacy policy', description: 'How Maths handles account information and study progress.', image },
 	'/support': { title: 'Support', description: 'Contact the Maths learning platform team.', image },
 	'/licenses': { title: 'Licenses and credits', description: 'Software licenses and credits for Maths.', image },

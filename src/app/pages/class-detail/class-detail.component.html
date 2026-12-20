@@ -1,0 +1,92 @@
+<section class="mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 pb-8 pt-4 sm:px-6">
+	@if (loading()) {
+		<div class="h-28 animate-pulse rounded-xl bg-soft" role="status" [attr.aria-label]="'Loading the class' | t"></div>
+	} @else if (item(); as item) {
+		<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+			<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+				<h1 class="m-0! text-xl font-semibold tracking-tight [overflow-wrap:anywhere]">{{ item.title }}</h1>
+				<span class="ds-badge">{{ (owner() ? 'Owner' : 'Member') | t }}</span>
+			</div>
+			@if (owner()) {
+				<a class="ds-btn ds-btn-outline h-10 px-4" routerLink="/class/create" [queryParams]="{ id: item.id }">{{ 'Edit class' | t }}</a>
+			}
+		</div>
+
+		<dl class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card text-sm">
+			<div class="flex items-baseline justify-between gap-4 px-4 py-3">
+				<dt class="text-mute">{{ 'Topic' | t }}</dt>
+				<dd class="text-right">{{ topic() }}</dd>
+			</div>
+			@if (item.weekly) {
+				<div class="flex items-baseline justify-between gap-4 px-4 py-3">
+					<dt class="text-mute">{{ 'When' | t }}</dt>
+					<dd class="text-right">{{ days(item) }}, {{ item.time }} · {{ '{count} min' | t: { count: item.duration } }}</dd>
+				</div>
+			}
+			@if (next(); as next) {
+				<div class="flex items-baseline justify-between gap-4 px-4 py-3">
+					<dt class="text-mute">{{ 'Next lesson' | t }}</dt>
+					<dd class="text-right">{{ dateLabel(next) }} · {{ item.time }}</dd>
+				</div>
+			}
+			<div class="flex items-baseline justify-between gap-4 px-4 py-3">
+				<dt class="text-mute">{{ 'Members' | t }}</dt>
+				<dd>{{ item.emails.length + item.memberUids.length + 1 }}</dd>
+			</div>
+		</dl>
+
+		<a class="ds-btn ds-btn-primary h-auto min-h-12 max-sm:w-full sm:self-start" [routerLink]="['/round', item.id]">
+			{{ (owner() ? 'Open the races' : 'Join the race') | t }}
+		</a>
+
+		@if (owner() && item.joinByLink) {
+			<section class="flex flex-col gap-2" aria-labelledby="invite">
+				<h2 id="invite" class="m-0! font-semibold">{{ 'Invite link' | t }}</h2>
+				<div class="flex items-center gap-2">
+					<input class="ds-input min-w-0 flex-1" type="text" readonly [value]="inviteLink()" [attr.aria-label]="'Invite link' | t" (focus)="$any($event.target).select()" />
+					<button class="ds-btn ds-btn-outline h-11 shrink-0 px-4" type="button" (click)="copyLink()">{{ (copied() ? 'Link copied' : 'Copy') | t }}</button>
+				</div>
+				<p class="m-0 text-sm text-mute">{{ 'Anyone signed in who opens it joins the class.' | t }}</p>
+			</section>
+		}
+
+		<section class="flex flex-col gap-2" aria-labelledby="class-members">
+			<h2 id="class-members" class="m-0! font-semibold">{{ 'Members' | t }}</h2>
+			<ul class="m-0 list-none divide-y divide-line overflow-hidden rounded-xl border border-line bg-card p-0">
+				@if (creator(); as creator) {
+					<li class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+						<span class="min-w-0 [overflow-wrap:anywhere]">
+							<span class="block font-medium">{{ creator.name || creator.email || ('Owner' | t) }}</span>
+							@if (creator.name && creator.email) {
+								<span class="block text-mute">{{ creator.email }}</span>
+							}
+						</span>
+						<span class="ds-badge shrink-0">{{ 'Owner' | t }}</span>
+					</li>
+				}
+				<!-- the class mates' addresses are for the owner only -->
+				@if (owner()) {
+					@for (email of item.emails; track email) {
+						<li class="px-4 py-3 text-sm [overflow-wrap:anywhere]">{{ email }}</li>
+					}
+				}
+				@if (item.memberUids.length) {
+					<li class="px-4 py-3 text-sm text-mute">{{ '{count} joined with the link|{count} joined with the link' | t: { count: item.memberUids.length } }}</li>
+				}
+			</ul>
+		</section>
+
+		@if (!owner()) {
+			<p class="text-sm text-mute">
+				{{ 'Something wrong with this class or its owner?' | t }}
+				<a [href]="reportHref()">{{ 'Report this class' | t }}</a>.
+				{{ 'We review every report within 24 hours and remove abusive classes and accounts.' | t }}
+			</p>
+		}
+	} @else {
+		<div class="ds-card items-start gap-3 p-5" role="alert">
+			<p>{{ 'We could not open this class.' | t }}</p>
+			<a class="ds-btn ds-btn-outline" routerLink="/online">{{ 'Online' | t }}</a>
+		</div>
+	}
+</section>
