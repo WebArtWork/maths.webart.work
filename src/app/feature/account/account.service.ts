@@ -51,7 +51,7 @@ export class AccountService {
 		const db = await this._firebase.firestore();
 		if (!db) throw new Error('Firestore is only available in the browser.');
 
-		const { collection, deleteDoc, doc, getDocs, writeBatch } =
+		const { collection, deleteDoc, doc, getDocs, query, where, writeBatch } =
 			await import('firebase/firestore');
 		const groups = USER_COLLECTIONS.map((name) => collection(db, 'users', uid, name));
 		const remove = async (
@@ -64,6 +64,13 @@ export class AccountService {
 			}
 		};
 		for (const source of groups) await remove((await getDocs(source)).docs);
+		// the messages to the people of this app; the answers go first, the rules need the message to allow it
+		const reports = await getDocs(
+			query(collection(db, 'edudb_apps', 'maths', 'reports'), where('uid', '==', uid)),
+		);
+		for (const report of reports.docs)
+			await remove((await getDocs(collection(report.ref, 'messages'))).docs);
+		await remove(reports.docs);
 		await deleteDoc(doc(db, 'users', uid));
 	}
 }

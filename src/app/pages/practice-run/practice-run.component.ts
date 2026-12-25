@@ -1,5 +1,6 @@
 import { afterNextRender, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { AskLinkComponent } from '../../components/ask-link/ask-link.component';
 import { I18nService } from '../../feature/i18n/i18n.service';
 import { TPipe } from '../../feature/i18n/t.pipe';
 import { ROUND_SIZE } from '../../feature/practice/practice.const';
@@ -11,7 +12,7 @@ import { langOf } from '../../feature/theory/theory.util';
 
 /** A round of problems for one topic, for all topics mixed, or for the missed problems that are due. */
 @Component({
-	imports: [RouterLink, TPipe],
+	imports: [AskLinkComponent, RouterLink, TPipe],
 	templateUrl: './practice-run.component.html',
 })
 export class PracticeRunComponent {
