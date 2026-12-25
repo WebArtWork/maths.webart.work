@@ -64,7 +64,7 @@ export class AccountService {
 			}
 		};
 		for (const source of groups) await remove((await getDocs(source)).docs);
-		// the messages to the people of this app; the answers go first, the rules need the message to allow it
+		// the messages to the people of this app; the answers go first, Firestore does not delete them with it
 		const reports = await getDocs(
 			query(collection(db, 'edudb_apps', 'maths', 'reports'), where('uid', '==', uid)),
 		);
