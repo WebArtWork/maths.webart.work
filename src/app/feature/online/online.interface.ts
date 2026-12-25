@@ -41,7 +41,7 @@ export interface TournamentInput {
 
 /**
  * `maths_classes/{classId}/rounds/{roundId}`: one race. Everybody gets the same problems, which are
- * rebuilt from `seed`, `scope` and `count` (see round.util.ts), so nothing else needs saving.
+ * rebuilt from `seed`, `scope` and `count` (see BANK.round), so nothing else needs saving.
  */
 export interface RoundItem {
 	id: string;
@@ -55,22 +55,5 @@ export interface RoundItem {
 	finishedAt: Date | null;
 }
 
-/**
- * `.../rounds/{roundId}/results/{uid}`: how one player is doing. Created when they press Start, updated
- * after each answer, finished with the last one. Their time is `finishedAt - startedAt`, both set by the server.
- */
-export interface RoundResult {
-	uid: string;
-	name: string;
-	answered: number;
-	correct: number;
-	startedAt: Date | null;
-	finishedAt: Date | null;
-}
-
-/** One line of the ranking. */
-export interface StandingRow extends RoundResult {
-	/** Milliseconds from Start to the last answer; `null` while the player is still going. */
-	timeMs: number | null;
-	rank: number;
-}
+// `.../rounds/{roundId}/results/{uid}` holds a RoundResult of @wawjs/edu-practice: created when a player presses
+// Start, updated after each answer, finished with the last one. The server sets both of its times.

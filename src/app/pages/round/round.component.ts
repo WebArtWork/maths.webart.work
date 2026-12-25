@@ -1,17 +1,16 @@
 import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Problem, RoundResult, standings, Verdict } from '@wawjs/edu-practice';
 import { ProblemCardComponent } from '../../components/problem-card/problem-card.component';
 import { AuthService } from '../../feature/auth/auth.service';
 import { I18nService } from '../../feature/i18n/i18n.service';
 import { TPipe } from '../../feature/i18n/t.pipe';
 import { ClassesService } from '../../feature/online/classes.service';
 import { clock, DEFAULT_ROUND_SIZE, ROUND_SIZES } from '../../feature/online/online.const';
-import { ClassItem, RoundItem, RoundResult } from '../../feature/online/online.interface';
-import { roundProblems, standings } from '../../feature/online/round.util';
+import { ClassItem, RoundItem } from '../../feature/online/online.interface';
 import { RoundsService } from '../../feature/online/rounds.service';
-import { Problem } from '../../feature/practice/practice.interface';
+import { BANK } from '../../feature/practice/practice.bank';
 import { PracticeService } from '../../feature/practice/practice.service';
-import { Verdict } from '../../feature/practice/practice.util';
 import { THEORY_GROUPS } from '../../feature/theory/theory.catalog';
 import { langOf } from '../../feature/theory/theory.util';
 
@@ -69,7 +68,7 @@ export class RoundComponent {
 	});
 	private readonly _ids = computed(() => {
 		const round = this.round();
-		return round ? roundProblems(round.seed, round.scope, round.count) : [];
+		return round ? BANK.round(round.seed, round.scope, round.count) : [];
 	});
 	/** The problem I am on: problems come in the same order for everybody, so my answer count says where I am. */
 	protected readonly problem = computed<Problem | null>(() => {

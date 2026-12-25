@@ -23,9 +23,10 @@ Maths learning at https://maths.webart.work: theories in English and Ukrainian, 
 |---|---|
 | `npm run theories:import` | Turns `content/theories/*.md` into `src/data/theory`, the lazy loaders and the page SEO. Run after editing a theory. |
 | `npm run check:content` | Checks the imported theories (both languages, related links, topic coverage). With `-- --built` it also checks the prerendered pages. |
-| `npm run check:practice` | Generates thousands of problems from every template and checks text, solutions, answers and the checker. Run after editing a template. |
-| `npm run check:rounds` | Checks how a race picks its problems (same for everyone, easy to hard, from one topic) and its ranking rules. |
+| `npm run check:practice` | Builds thousands of problems from every template and checks text, solutions, answers and the races. Run after editing a template. |
 | `npm run build:seo` | Import, production build, sitemap and the content checks on the built pages. |
+
+Two shared packages do the common work: `@wawjs/edu-practice` (answer checking, rating, ranks, mistakes, races) and `@wawjs/edu-content` (the import, the checks and the sitemap). The name, address and page SEO of the app are in `content/site.json`.
 
 ### Adding a theory
 

@@ -1,8 +1,9 @@
 import { inject, Service } from '@angular/core';
+import { RoundResult } from '@wawjs/edu-practice';
 import { AuthService } from '../auth/auth.service';
 import { FirebaseService } from '../firebase/firebase.service';
 import { CLASSES } from './classes.service';
-import { RoundItem, RoundResult } from './online.interface';
+import { RoundItem } from './online.interface';
 
 const MAX_RESULTS = 300;
 /** Rounds read when looking back: the newest ones. */

@@ -1,0 +1,68 @@
+{
+	"name": "Maths",
+	"title": "Maths | Learn it, practise it, prove it",
+	"description": "{theories} maths theories in English and Ukrainian, with short explanations, detailed lessons, worked examples and practice.",
+	"siteUrl": "https://maths.webart.work",
+	"image": "/seo/maths.jpg",
+	"logo": "/logo.svg",
+	"pages": {
+		"/theory": {
+			"title": "Maths theories",
+			"description": "Explore all {theories} maths theories across {topics} topics, from numbers and equations to geometry and probability.",
+			"image": "/seo/maths.jpg"
+		},
+		"/theory/print/short": {
+			"title": "Print short maths theories",
+			"robots": "noindex, nofollow"
+		},
+		"/theory/print/full": {
+			"title": "Print full maths theories",
+			"robots": "noindex, nofollow"
+		},
+		"/practice": {
+			"title": "Maths practice",
+			"description": "Fresh maths problems every time, checked instantly, with a rating that follows your progress.",
+			"image": "/seo/maths.jpg"
+		},
+		"/climb": {
+			"title": "Maths climb",
+			"description": "Maths problems matched to your rank: solve one and you climb, miss one and you drop.",
+			"image": "/seo/maths.jpg"
+		},
+		"/online": {
+			"title": "Maths online",
+			"description": "Race your class on the same maths problems, run a class, and walk through the Maths World.",
+			"image": "/seo/maths.jpg"
+		},
+		"/world": {
+			"title": "Maths World",
+			"description": "Walk through a hall with a room for every maths topic: read the theories and solve problems at the tables.",
+			"image": "/seo/maths.jpg"
+		},
+		"/privacy": {
+			"title": "Privacy policy",
+			"description": "How Maths handles account information and study progress.",
+			"image": "/seo/maths.jpg"
+		},
+		"/support": {
+			"title": "Support",
+			"description": "Contact the Maths learning platform team.",
+			"image": "/seo/maths.jpg"
+		},
+		"/licenses": {
+			"title": "Licenses and credits",
+			"description": "Software licenses and credits for Maths.",
+			"image": "/seo/maths.jpg"
+		},
+		"/sign-in": {
+			"title": "Sign in",
+			"robots": "noindex, nofollow",
+			"image": "/seo/maths.jpg"
+		},
+		"/profile": {
+			"title": "Your Maths profile",
+			"robots": "noindex, nofollow",
+			"image": "/seo/maths.jpg"
+		}
+	}
+}

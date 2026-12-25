@@ -1,12 +1,10 @@
 import { afterNextRender, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { answerText, check, Problem, ROUND_SIZE, Verdict } from '@wawjs/edu-practice';
 import { AskLinkComponent } from '../../components/ask-link/ask-link.component';
 import { I18nService } from '../../feature/i18n/i18n.service';
 import { TPipe } from '../../feature/i18n/t.pipe';
-import { ROUND_SIZE } from '../../feature/practice/practice.const';
-import { Problem } from '../../feature/practice/practice.interface';
 import { PracticeService } from '../../feature/practice/practice.service';
-import { answerText, check, Verdict } from '../../feature/practice/practice.util';
 import { THEORY_GROUPS, theoryByNumber } from '../../feature/theory/theory.catalog';
 import { langOf } from '../../feature/theory/theory.util';
 

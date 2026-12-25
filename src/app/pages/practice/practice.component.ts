@@ -2,8 +2,8 @@ import { afterNextRender, Component, computed, inject, signal } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../../feature/i18n/i18n.service';
 import { TPipe } from '../../feature/i18n/t.pipe';
+import { BANK } from '../../feature/practice/practice.bank';
 import { PracticeService } from '../../feature/practice/practice.service';
-import { TEMPLATES } from '../../feature/practice/practice.templates';
 import { THEORY_GROUPS } from '../../feature/theory/theory.catalog';
 import { langOf } from '../../feature/theory/theory.util';
 
@@ -23,7 +23,7 @@ export class PracticeComponent {
 		id: group.id,
 		label: group.label,
 		labelUa: group.labelUa ?? group.label,
-		problems: TEMPLATES.filter((template) => template.group === group.id).length,
+		problems: BANK.count(group.id),
 	}));
 
 	constructor() {

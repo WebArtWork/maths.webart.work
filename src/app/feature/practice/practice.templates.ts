@@ -1,5 +1,4 @@
-import { Bilingual } from '../theory/theory.interface';
-import { Rng, Template } from './practice.interface';
+import { Bilingual, Rng, Template } from '@wawjs/edu-practice';
 
 /**
  * Problem templates. Each one builds a fresh problem from a seeded random generator, with the text
@@ -1233,5 +1232,3 @@ export const TEMPLATES: Template[] = [
 		};
 	}),
 ];
-
-export const TEMPLATE_BY_ID = new Map(TEMPLATES.map((template) => [template.id, template]));
