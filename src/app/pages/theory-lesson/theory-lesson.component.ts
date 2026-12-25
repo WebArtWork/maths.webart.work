@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { AskLinkComponent } from '../../components/ask-link/ask-link.component';
 import { I18nService } from '../../feature/i18n/i18n.service';
 import { TPipe } from '../../feature/i18n/t.pipe';
 import { groupOf } from '../../feature/theory/theory.catalog';
@@ -10,7 +11,7 @@ import { langOf, neighbours, relatedParts } from '../../feature/theory/theory.ut
 
 /** One theory, picked by the route's `theory` data: the short version, then the full one under Read more. */
 @Component({
-	imports: [RouterLink, TPipe],
+	imports: [AskLinkComponent, RouterLink, TPipe],
 	templateUrl: './theory-lesson.component.html',
 })
 export class TheoryLessonComponent {

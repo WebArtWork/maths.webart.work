@@ -9,6 +9,10 @@
 	<section class="flex flex-col gap-3">
 		<h2 class="m-0! -mb-1! text-lg font-semibold tracking-tight">{{ 'Contact us' | t }}</h2>
 		<p class="leading-relaxed">
+			{{ 'Write to the people who make the app, and read their answer, on EduDB:' | t }}
+			<app-ask-link />
+		</p>
+		<p class="leading-relaxed">
 			{{ 'Email' | t }} <a [href]="'mailto:' + email">{{ email }}</a>
 			{{
 				'with a question, a bug report or an idea. We usually reply within 3 working days.'
