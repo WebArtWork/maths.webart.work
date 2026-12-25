@@ -1,8 +1,7 @@
 import { afterNextRender, Component, computed, ElementRef, inject, input, linkedSignal, output, viewChild } from '@angular/core';
+import { check, Problem, Verdict } from '@wawjs/edu-practice';
 import { I18nService } from '../../feature/i18n/i18n.service';
 import { TPipe } from '../../feature/i18n/t.pipe';
-import { Problem } from '../../feature/practice/practice.interface';
-import { check, Verdict } from '../../feature/practice/practice.util';
 import { langOf } from '../../feature/theory/theory.util';
 
 /**

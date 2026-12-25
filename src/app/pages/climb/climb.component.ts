@@ -1,11 +1,10 @@
 import { afterNextRender, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { answerText, Problem, Verdict } from '@wawjs/edu-practice';
 import { ProblemCardComponent } from '../../components/problem-card/problem-card.component';
 import { I18nService } from '../../feature/i18n/i18n.service';
 import { TPipe } from '../../feature/i18n/t.pipe';
-import { Problem } from '../../feature/practice/practice.interface';
 import { PracticeService } from '../../feature/practice/practice.service';
-import { answerText, Verdict } from '../../feature/practice/practice.util';
 import { theoryByNumber } from '../../feature/theory/theory.catalog';
 import { langOf } from '../../feature/theory/theory.util';
 

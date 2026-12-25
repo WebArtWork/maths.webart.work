@@ -1,16 +1,15 @@
 import { isPlatformBrowser } from '@angular/common';
 import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, PLATFORM_ID, signal, untracked, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { answerText, check, Problem, Verdict } from '@wawjs/edu-practice';
 import { I18nService } from '../../feature/i18n/i18n.service';
 import { TPipe } from '../../feature/i18n/t.pipe';
-import { Problem } from '../../feature/practice/practice.interface';
+import { BANK } from '../../feature/practice/practice.bank';
 import { PracticeService } from '../../feature/practice/practice.service';
-import { answerText, check, Verdict } from '../../feature/practice/practice.util';
 import { TheoryProgressService } from '../../feature/theory/theory-progress.service';
 import { THEORY_GROUPS, THEORY_INDEX } from '../../feature/theory/theory.catalog';
 import { langOf } from '../../feature/theory/theory.util';
 import { isSolved, loadProgress, saveProgress, solvedCount, withSolved, WorldProgress } from '../../feature/world/world.progress';
-import { problemFor } from '../../feature/world/world.practice';
 import type { Station, WalkMode, WorldBoard, WorldRoom, WorldScene } from '@wawjs/edu-world';
 
 const THEORY_SLUGS = THEORY_INDEX.map((theory) => theory.slug);
@@ -235,7 +234,7 @@ export class WorldComponent {
 		this.typed.set('');
 		this.chosen.set([]);
 		this.unreadable.set(false);
-		this.problem.set(theory ? problemFor(this._practice, theory.n, previous) : null);
+		this.problem.set(theory ? BANK.forTheory(theory.n, previous) : null);
 		afterNextRender(() => this._answer()?.nativeElement.focus(), { injector: this._injector });
 	}
 }
