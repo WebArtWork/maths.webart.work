@@ -5,7 +5,7 @@
 				<p class="m-0 text-lg leading-relaxed">{{ current.text[lang()] }}</p>
 				<div class="flex flex-col gap-2 rounded-lg bg-soft p-4">
 					<p class="m-0 flex flex-wrap items-baseline gap-x-3 font-semibold">
-						{{ result.verdict.correct ? 'Correct' : (result.verdict.score > 0 ? 'Partly correct' : 'Not quite') | t }}
+						{{ (result.verdict.correct ? 'Correct' : (result.verdict.score > 0 ? 'Partly correct' : 'Not quite')) | t }}
 						<span class="text-sm tabular-nums" [class.text-success]="result.delta > 0" [class.text-danger]="result.delta < 0">
 							{{ result.delta > 0 ? '+' : '' }}{{ result.delta }}
 						</span>

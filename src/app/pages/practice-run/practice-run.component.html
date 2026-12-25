@@ -76,7 +76,7 @@
 			@if (verdict(); as result) {
 				<div class="flex flex-col gap-2 rounded-lg bg-soft p-4" role="status">
 					<p class="m-0 font-semibold">
-						{{ result.correct ? 'Correct' : (result.score > 0 ? 'Partly correct' : 'Not quite') | t }}
+						{{ (result.correct ? 'Correct' : (result.score > 0 ? 'Partly correct' : 'Not quite')) | t }}
 					</p>
 					@if (!result.correct) {
 						<p class="m-0 text-sm">{{ 'Correct answer' | t }}: <strong>{{ correctText() }}</strong></p>
@@ -95,7 +95,7 @@
 					<button class="ds-btn ds-btn-outline" type="button" (click)="next()">{{ 'Skip' | t }}</button>
 				} @else {
 					<button class="ds-btn ds-btn-primary" type="button" (click)="next()">
-						{{ index() + 1 >= roundSize ? 'Finish' : 'Next' | t }}
+						{{ (index() + 1 >= roundSize ? 'Finish' : 'Next') | t }}
 					</button>
 				}
 			</div>
