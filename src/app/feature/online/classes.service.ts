@@ -61,8 +61,9 @@ export class ClassesService {
 	async join(item: ClassItem): Promise<void> {
 		const { db, uid } = await this._context();
 		if (item.ownerUid === uid || item.memberUids.includes(uid)) return;
-		const { doc, updateDoc } = await import('firebase/firestore');
-		await updateDoc(doc(db, CLASSES, item.id), { memberUids: [...item.memberUids, uid] });
+		const { arrayUnion, doc, updateDoc } = await import('firebase/firestore');
+		// added to the list as it is on the server: somebody else may have joined since the page loaded
+		await updateDoc(doc(db, CLASSES, item.id), { memberUids: arrayUnion(uid) });
 	}
 
 	/** Only the owner saves, so this also refreshes the creator's name and email on the class. */
