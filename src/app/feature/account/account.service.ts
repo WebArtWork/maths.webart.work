@@ -63,8 +63,9 @@ export class AccountService {
 		};
 		for (const source of groups) await remove((await getDocs(source)).docs);
 		const user = (await this._firebase.auth())?.currentUser;
-		const email = user?.emailVerified ? user.email?.toLowerCase() : undefined;
-		await deleteSharedData(db, uid, email);
+		// the rules compare it as it is, and classes keep it in lower case
+		const email = user?.emailVerified && user.email === user.email?.toLowerCase() ? user.email : null;
+		await deleteSharedData(db, uid, email ?? undefined);
 		await deleteDoc(doc(db, 'users', uid));
 	}
 }

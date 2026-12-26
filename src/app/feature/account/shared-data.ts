@@ -83,10 +83,21 @@ export async function deleteSharedData(db: Firestore, uid: string, email?: strin
 		}
 		// last: only a member can read the rounds
 		for (const item of joined) await updateDoc(item.ref, { memberUids: arrayRemove(uid) });
+		for (const item of invited) {
+			// their own class is deleted above
+			if (item.data()['ownerUid'] !== uid) await updateDoc(item.ref, { emails: arrayRemove(email) });
+		}
 	}
 
-	for (const name of EDUDB_DOCS) {
-		const ref = doc(db, name, uid);
-		if ((await getDoc(ref)).exists()) await deleteDoc(ref);
-	}
+	// public pages: a teacher, and the people who answer messages about an app
+	await remove((await getDocs(query(collection(db, 'edudb_teachers'), where('uid', '==', uid)))).docs);
+	const own = [
+		...REPORT_APPS.map((app) => doc(db, 'edudb_apps', app, 'people', uid)),
+		...EDUDB_DOCS.map((name) => doc(db, name, uid)),
+	];
+	await Promise.all(
+		own.map(async (ref) => {
+			if ((await getDoc(ref)).exists()) await deleteDoc(ref);
+		}),
+	);
 }
