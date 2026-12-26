@@ -1,6 +1,7 @@
 import { inject, Service } from '@angular/core';
 import type { User } from 'firebase/auth';
 import { FirebaseService } from '../firebase/firebase.service';
+import { deleteSharedData } from './shared-data';
 
 /** Subcollections of `users/{uid}`; see firestore.rules. */
 const USER_COLLECTIONS = ['progress'];
@@ -44,15 +45,12 @@ export class AccountService {
 		}
 	}
 
-	/**
-	 * Deletes everything stored for the user: progress and the profile document. Subcollections go first; Firestore does not delete them with their parent.
-	 */
+	/** Deletes everything stored for the user, in this app and in every other app of the shared account. */
 	async deleteData(uid: string): Promise<void> {
 		const db = await this._firebase.firestore();
 		if (!db) throw new Error('Firestore is only available in the browser.');
 
-		const { collection, deleteDoc, doc, getDocs, query, where, writeBatch } =
-			await import('firebase/firestore');
+		const { collection, deleteDoc, doc, getDocs, writeBatch } = await import('firebase/firestore');
 		const groups = USER_COLLECTIONS.map((name) => collection(db, 'users', uid, name));
 		const remove = async (
 			docs: { ref: Parameters<ReturnType<typeof writeBatch>['delete']>[0] }[],
@@ -64,13 +62,10 @@ export class AccountService {
 			}
 		};
 		for (const source of groups) await remove((await getDocs(source)).docs);
-		// the messages to the people of this app; the answers go first, Firestore does not delete them with it
-		const reports = await getDocs(
-			query(collection(db, 'edudb_apps', 'maths', 'reports'), where('uid', '==', uid)),
-		);
-		for (const report of reports.docs)
-			await remove((await getDocs(collection(report.ref, 'messages'))).docs);
-		await remove(reports.docs);
+		const user = (await this._firebase.auth())?.currentUser;
+		// the rules compare it as it is, and classes keep it in lower case
+		const email = user?.emailVerified && user.email === user.email?.toLowerCase() ? user.email : null;
+		await deleteSharedData(db, uid, email ?? undefined);
 		await deleteDoc(doc(db, 'users', uid));
 	}
 }

@@ -1,6 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PreferencesComponent } from '../../components/preferences/preferences.component';
 import { AuthService } from '../../feature/auth/auth.service';
 import { TPipe } from '../../feature/i18n/t.pipe';
@@ -14,6 +14,7 @@ const SILENT_ERROR_CODES = new Set(['auth/popup-closed-by-user', 'auth/cancelled
 export class SignInComponent {
 	private readonly _auth = inject(AuthService);
 	private readonly _router = inject(Router);
+	private readonly _route = inject(ActivatedRoute);
 
 	protected readonly pending = signal(false);
 	protected readonly error = signal<string | null>(null);
@@ -32,7 +33,9 @@ export class SignInComponent {
 
 		try {
 			await method();
-			await this._router.navigateByUrl('/profile');
+			// back to the invite or the round that asked to sign in; only pages of this app
+			const next = this._route.snapshot.queryParamMap.get('next') ?? '';
+			await this._router.navigateByUrl(/^\/(?!\/)/.test(next) ? next : '/profile');
 		} catch (error) {
 			const code = (error as { code?: string }).code ?? '';
 			if (!SILENT_ERROR_CODES.has(code)) {
