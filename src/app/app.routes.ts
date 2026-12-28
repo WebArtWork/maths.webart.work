@@ -10,6 +10,8 @@ const page = (path: string, pageName: string) => ({
 	meta: buildRouteMeta(companyProfile, path),
 });
 
+const theoryImage = buildRouteMeta(companyProfile, '/theory').image;
+
 export const routes: Routes = [
 	{
 		// the home page
@@ -56,7 +58,11 @@ export const routes: Routes = [
 			// one prerendered page per theory
 			...THEORIES.map((theory) => ({
 				path: theory.slug,
-				data: { ...page(`/theory/${theory.slug}`, theory.title.en), theory: theory.slug },
+				data: {
+					pageName: theory.title.en,
+					meta: { ...buildRouteMeta(companyProfile, `/theory/${theory.slug}`), image: theoryImage },
+					theory: theory.slug,
+				},
 				resolve: { content: () => loadTheory(theory.slug) },
 				loadComponent: () =>
 					import('./pages/theory-lesson/theory-lesson.component').then(
