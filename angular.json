@@ -53,21 +53,6 @@
 							},
 							{
 								"glob": "**/*.json",
-								"input": "src/data/game/app",
-								"output": "/game/"
-							},
-							{
-								"glob": "stockfish-18-lite-single.{js,wasm}",
-								"input": "node_modules/stockfish/bin",
-								"output": "/stockfish/"
-							},
-							{
-								"glob": "Copying.txt",
-								"input": "node_modules/stockfish",
-								"output": "/stockfish/"
-							},
-							{
-								"glob": "**/*.json",
 								"input": "src/i18n",
 								"output": "/i18n/"
 							}
