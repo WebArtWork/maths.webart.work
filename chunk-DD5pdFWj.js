@@ -1,0 +1,1 @@
+var e=[`idea`,`rules`,`method`,`example`,`mistakes`,`practice`,`related`];export{e as t};
